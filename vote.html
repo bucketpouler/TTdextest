@@ -14,7 +14,7 @@
 <div class="paste-slot"><label for="paste4">Topsite 4</label><textarea id="paste4" class="paste-area" spellcheck="false" placeholder="Colle ici le texte ROOT-TOP du topsite 4…"></textarea><small id="pasteStatus4">En attente du texte</small></div>
 </div>
 <p class="note">Colle le contenu complet de chaque fichier dans sa zone. Les votes sont calculés automatiquement, sans filtrage par date.</p>
-<div class="field"><label>Paliers de récompense</label><div class="thresholds"><div class="threshold"><span>8 à 29 votes</span><b>10 PO</b></div><div class="threshold"><span>30 à 59 votes</span><b>20 PO</b></div><div class="threshold"><span>60 à 89 votes</span><b>30 PO</b></div><div class="threshold"><span>90 votes et +</span><b>40 PO</b></div></div><label class="double-toggle"><input id="doubleReward" type="checkbox"> Récompense doublée</label><p class="note">Seul le palier le plus élevé est attribué. Les votes des 4 topsites s'additionnent. Pour répartir les récompenses, coche DC et TC uniquement si ces comptes existent. Sans case cochée, seul le compte principal reçoit des PO.</p></div><div class="field"><button id="clear" class="btn outline" type="button">Effacer les textes</button></div><div id="warnings"></div></aside><section><div class="stats"><div class="stat"><small>Votes comptabilisés</small><strong id="statVotes">0</strong></div><div class="stat"><small>Votants</small><strong id="statPeople">0</strong></div><div class="stat"><small>Membres récompensés</small><strong id="statRewarded">0</strong></div><div class="stat"><small>PO à distribuer</small><strong id="statPO">0</strong></div></div><div class="panel"><div class="tablehead"><div><h2>Répartition des récompenses</h2><p class="sub" style="margin:2px 0 0">Classement et détail des votes par topsite</p></div><div class="actions"><button class="btn outline" id="copy" type="button" disabled>Copier le code HTML</button><button class="btn outline" id="csv" type="button" disabled>Exporter CSV</button><button class="btn coral" id="print" type="button" disabled>Imprimer / PDF</button></div></div><input class="search" id="search" placeholder="⌕ Rechercher un membre…" aria-label="Rechercher un membre"><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div id="empty" class="empty"><div class="emoji">✦</div><p>Colle les statistiques des topsites pour afficher le classement.</p></div><p class="foot" id="foot">Les pseudonymes sont regroupés sans tenir compte des majuscules, accents et espaces superflus. Les votes internes et externes sont comptés via la colonne « Nombre total des votes ».</p></div></section></div></main>
+<div class="field"><label>Paliers de récompense</label><div class="thresholds"><div class="threshold"><span>8 à 29 votes</span><b>10 PO</b></div><div class="threshold"><span>30 à 59 votes</span><b>20 PO</b></div><div class="threshold"><span>60 à 89 votes</span><b>30 PO</b></div><div class="threshold"><span>90 votes et +</span><b>40 PO</b></div></div><label class="double-toggle"><input id="doubleReward" type="checkbox"> Récompense doublée</label><p class="note">Seul le palier le plus élevé est attribué. Les votes des 4 topsites s'additionnent. Pour répartir les récompenses, coche DC, TC, QC et CC uniquement si ces comptes existent. Sans case cochée, seul le compte principal reçoit des PO.</p></div><div class="field"><button id="clear" class="btn outline" type="button">Effacer les textes</button></div><div id="warnings"></div></aside><section><div class="stats"><div class="stat"><small>Votes comptabilisés</small><strong id="statVotes">0</strong></div><div class="stat"><small>Votants</small><strong id="statPeople">0</strong></div><div class="stat"><small>Membres récompensés</small><strong id="statRewarded">0</strong></div><div class="stat"><small>PO à distribuer</small><strong id="statPO">0</strong></div></div><div class="panel"><div class="tablehead"><div><h2>Répartition des récompenses</h2><p class="sub" style="margin:2px 0 0">Classement et détail des votes par topsite</p></div><div class="actions"><button class="btn outline" id="copy" type="button" disabled>Copier le code HTML</button><button class="btn outline" id="csv" type="button" disabled>Exporter CSV</button><button class="btn coral" id="print" type="button" disabled>Imprimer / PDF</button></div></div><input class="search" id="search" placeholder="⌕ Rechercher un membre…" aria-label="Rechercher un membre"><div class="scroll"><table><thead id="thead"></thead><tbody id="tbody"></tbody></table></div><div id="empty" class="empty"><div class="emoji">✦</div><p>Colle les statistiques des topsites pour afficher le classement.</p></div><p class="foot" id="foot">Les pseudonymes sont regroupés sans tenir compte des majuscules, accents et espaces superflus. Les votes internes et externes sont comptés via la colonne « Nombre total des votes ».</p></div></section></div></main>
 <script>
 (()=>{'use strict';
 const $=id=>document.getElementById(id);
@@ -23,9 +23,9 @@ const norm=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().r
 const reward=n=>(n>=90?40:n>=60?30:n>=30?20:n>=8?10:0)*($('doubleReward').checked?2:1);
  // Les comptes supplémentaires sont désactivés par défaut pour éviter toute attribution fictive.
  const accountChoices=new Map();
- const accountState=name=>accountChoices.get(norm(name))||{dc:false,tc:false};
+ const accountState=name=>accountChoices.get(norm(name))||{dc:false,tc:false,qc:false,cc:false};
  const allocations=(n,name)=>{
-  const choices=accountState(name),count=1+(choices.dc?1:0)+(choices.tc?1:0);
+  const choices=accountState(name),count=1+(choices.dc?1:0)+(choices.tc?1:0)+(choices.qc?1:0)+(choices.cc?1:0);
   const out=[];
   for(let i=0;i<count;i++){
    const votes=Math.max(0,Math.min(90,n-i*90));
@@ -39,6 +39,8 @@ const reward=n=>(n>=90?40:n>=60?30:n>=30?20:n>=8?10:0)*($('doubleReward').checke
   if(a.length>1)parts.push('Principal : '+a[0].po+' PO');
   if(a.length>1)parts.push('DC : '+a[1].po+' PO');
   if(a.length>2)parts.push('TC : '+a[2].po+' PO');
+   if(a.length>3)parts.push('QC : '+a[3].po+' PO');
+   if(a.length>4)parts.push('CC : '+a[4].po+' PO');
   return parts.join(' · ');
  };
 let uploads=[],rows=[];
@@ -79,7 +81,7 @@ function render(){
  $('statPO').textContent=rows.reduce((sum,r)=>sum+totalReward(r.total,r.name),0).toLocaleString('fr');
  const query=norm($('search').value),shown=rows.filter(r=>norm(r.name).includes(query)||norm(displayName(r)).includes(query));
  $('thead').innerHTML=`<tr><th>Rang</th><th>Membre</th>${uploads.map((_,i)=>`<th class="num">Top ${i+1}</th>`).join('')}<th class="num">Total votes</th><th class="num">Récompense</th></tr>`;
- $('tbody').innerHTML=shown.map(r=>`<tr><td class="rank">#${rows.indexOf(r)+1}</td><td><button type="button" class="editable-name" data-edit-name="${esc(r.name)}" title="Cliquer pour modifier le pseudo">${esc(displayName(r))}</button>${r.total>90?`<div class="account-options"><label><input type="checkbox" data-account="dc" data-name="${esc(r.name)}" ${accountState(r.name).dc?'checked':''}> DC</label><label><input type="checkbox" data-account="tc" data-name="${esc(r.name)}" ${accountState(r.name).tc?'checked':''} ${!accountState(r.name).dc?'disabled':''}> TC</label></div>`:''}</td>${r.per.map(n=>`<td class="num">${n}</td>`).join('')}<td class="num"><strong>${r.total}</strong></td><td class="num"><span class="reward ${totalReward(r.total,r.name)?'':'none'}">${totalReward(r.total,r.name)} PO</span>${distributionText(r.total,r.name)?'<div class="split-note">'+esc(distributionText(r.total,r.name))+'</div>':''}</td></tr>`).join('');
+ $('tbody').innerHTML=shown.map(r=>`<tr><td class="rank">#${rows.indexOf(r)+1}</td><td><button type="button" class="editable-name" data-edit-name="${esc(r.name)}" title="Cliquer pour modifier le pseudo">${esc(displayName(r))}</button>${r.total>90?`<div class="account-options"><label><input type="checkbox" data-account="dc" data-name="${esc(r.name)}" ${accountState(r.name).dc?'checked':''}> DC</label><label><input type="checkbox" data-account="tc" data-name="${esc(r.name)}" ${accountState(r.name).tc?'checked':''} ${!accountState(r.name).dc?'disabled':''}> TC</label><label><input type="checkbox" data-account="qc" data-name="${esc(r.name)}" ${accountState(r.name).qc?'checked':''} ${!accountState(r.name).tc?'disabled':''}> QC</label><label><input type="checkbox" data-account="cc" data-name="${esc(r.name)}" ${accountState(r.name).cc?'checked':''} ${!accountState(r.name).qc?'disabled':''}> CC</label></div>`:''}</td>${r.per.map(n=>`<td class="num">${n}</td>`).join('')}<td class="num"><strong>${r.total}</strong></td><td class="num"><span class="reward ${totalReward(r.total,r.name)?'':'none'}">${totalReward(r.total,r.name)} PO</span>${distributionText(r.total,r.name)?'<div class="split-note">'+esc(distributionText(r.total,r.name))+'</div>':''}</td></tr>`).join('');
  $('empty').classList.toggle('hidden',!!shown.length);
  $('empty').innerHTML=`<div class="emoji">✦</div><p>${rows.length?'Aucun membre trouvé.':'Colle les statistiques des topsites pour afficher le classement.'}</p>`;
  ['copy','csv','print'].forEach(id=>$(id).disabled=!rows.length);
@@ -128,6 +130,8 @@ $('tbody').addEventListener('click',e=>{
   const key=norm(el.dataset.name),state={...accountState(el.dataset.name)};
   state[el.dataset.account]=el.checked;
   if(!state.dc)state.tc=false;
+   if(!state.tc)state.qc=false;
+   if(!state.qc)state.cc=false;
   accountChoices.set(key,state);
   render();
  });
