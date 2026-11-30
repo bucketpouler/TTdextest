@@ -78,8 +78,9 @@ function name(p){return f(p,["nom","name","pokemon","pokémon"])}
 function rar(p){return n(f(p,["rare","rareté","rarete","rarity"]))}
 function pool(x){x=n(x);return D.filter(p=>{let r=rar(p);return x=="rare"?(r=="rare"||r=="paradoxe"||r=="paradox"):x=="peu commun"?(r=="peu commun"||r=="peu-commun"||r=="uncommon"):(r=="commun"||r=="common")}).map(name).filter(Boolean)}
 function access(){return D.filter(p=>f(p,["zone","zones","zone de capture"]).trim()).map(name).filter(Boolean)}
-const AUTO = {"prevoyant":"4 Poké Balls", "fana de l'evolution":"", "expert en omelette":"", "docteur du jurassique":"", "chasseur de primes":""};
+const AUTO = {"prevoyant":"4 Poké Balls", "expert en omelette":"", "docteur du jurassique":"", "chasseur de primes":""};
 const BIWEEKLY = {
+ "fana de l'evolution":"Tu peux obtenir un objet évolutif de ton choix.",
  "chef":"Tu peux cuisiner un plat aléatoire.",
  "pensionnaire":"Tu peux demander une reproduction entre deux Pokémon de joueurs.",
  "passeur de savoir":"Tu peux prêter temporairement un talent de rang D ou C à un autre joueur.",
@@ -99,7 +100,7 @@ const MONTHLY = {
 };
 function talentKey(t){const key=v=>n(v).replace(/[^a-z0-9]/g,"");return [...Object.keys(AUTO),...Object.keys(BIWEEKLY),...Object.keys(MONTHLY)].find(k=>key(k)===key(t))||n(t)}
 function kind(t){let x=talentKey(t);return Object.hasOwn(AUTO,x)?'auto':Object.hasOwn(BIWEEKLY,x)?'biweekly':Object.hasOwn(MONTHLY,x)?'monthly':null}
-function autoReward(t){let x=talentKey(t);if(x==='prevoyant')return '4 Poké Balls';if(x==="fana de l'evolution")return pk(E)||'Objet évolutif indisponible';if(x==='docteur du jurassique')return pk(F)||'Fossile indisponible';if(x==='chasseur de primes'){const a=pk(pool('commun')),b=pk(pool('peu commun')),c=pk(pool('rare'));return 'Commun (20 PO) : '+(a||'Indisponible')+' · Peu Commun (30 PO) : '+(b||'Indisponible')+' · Rare (40 PO) : '+(c||'Indisponible');}return 'Œuf à tirer avec la roulette';}
+function autoReward(t){let x=talentKey(t);if(x==='prevoyant')return '4 Poké Balls';if(x==='docteur du jurassique')return pk(F)||'Fossile indisponible';if(x==='chasseur de primes'){const a=pk(pool('commun')),b=pk(pool('peu commun')),c=pk(pool('rare'));return 'Commun (20 PO) : '+(a||'Indisponible')+' · Peu Commun (30 PO) : '+(b||'Indisponible')+' · Rare (40 PO) : '+(c||'Indisponible');}return 'Œuf à tirer avec la roulette';}
 function forumCard(title,inner){return `<div style="max-width:660px;margin:18px auto;padding:16px;border-radius:10px;background:var(--bg-fond,#F0F3F4);border:1px solid var(--bord-neutre,rgba(9,9,11,.10));font-family:Inter,Arial,Helvetica,sans-serif;color:var(--txt-noir-neutre,#3F515A);"><div style="padding:18px 20px;border-radius:8px;background:var(--bg-orange,#e59480);color:#fff;"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:30px;text-transform:uppercase;">${esc(title)}</div><div style="font-size:11px;font-weight:800;letter-spacing:.7px;">THEMIS TRIALS</div></div>${inner}</div>`}
 function forumPlayer(p,lines){return `<div style="margin-top:10px;padding:12px 14px;border-radius:7px;background:var(--bg-neutre,#E1E7EA);"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:21px;color:var(--txt-noir,#151B1E);">${esc(p.nm)}</div><div style="margin-top:7px;font-size:13px;line-height:1.7;">${lines.join('')}</div></div>`}
 function forumLine(t,description){return `<div><strong style="color:var(--txt-orange,#D44D2B);">${esc(t)}</strong> — ${esc(description)}</div>`}
