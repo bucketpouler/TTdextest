@@ -30,7 +30,7 @@
 @media(max-width:800px){.egg-live{grid-template-columns:1fr}.egg-stage{min-height:320px}.egg-head{align-items:flex-start;flex-direction:column}}
 .copy-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.copy-switch button{margin-top:0}.ph{align-items:center;gap:10px}.pill{display:inline-block;font-size:10px;font-weight:800;border-radius:20px;padding:5px 9px;background:#e1e7ea;color:#3f515a}.pill.auto{background:#f8e4dc;color:#b14e33}.pill.month{background:#e1edf2;color:#477d94}.reward-line{margin:5px 0}.player-body{padding:13px 16px;background:#f0f3f4;line-height:1.7}.player-body strong{color:#151b1e}#status{font-size:11px;color:var(--m);margin-top:14px;line-height:1.5}@media(max-width:800px){.grid{grid-template-columns:1fr}.side{position:static}.talents{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}</style></head>
 <body><div class="w"><div class="hero"><small>THEMIS TRIALS · OUTIL STAFF</small><h1>Talents de la quinzaine</h1><p>Lecture automatique du tableau joueurs/talents et du Pokédex. 5 talents à récompense automatique et rappels personnalisés. Les œufs sont tirés séparément avec la roulette.</p></div>
-<div class="grid"><aside class="card side"><h2>Sources</h2><div class="src"><b>Joueurs & talents</b><span id="ts">Chargement…</span></div><div class="src"><b>Pokédex</b><span id="ds">Chargement…</span></div><button onclick="gen()">Générer la quinzaine</button><button class="alt" onclick="copyR()">Copier les résultats</button><button class="ghost" onclick="load()">Recharger les Sheets</button><div id="status">Connexion aux Google Sheets…</div></aside>
+<div class="grid"><aside class="card side"><h2>Sources</h2><div class="src"><b>Joueurs & talents</b><span id="ts">Chargement…</span></div><div class="src"><b>Pokédex</b><span id="ds">Chargement…</span></div><label style="display:block;margin-top:12px;font-weight:bold">Importer le CSV des talents (facultatif)<input type="file" accept=".csv,text/csv" onchange="importTalents(this)" style="width:100%;margin-top:6px"></label><button onclick="gen()">Générer la quinzaine</button><button class="alt" onclick="copyR()">Copier les résultats</button><button class="ghost" onclick="load()">Recharger les Sheets</button><div id="status">Connexion aux Google Sheets…</div></aside>
 <main><section class="card"><h2>Résumé</h2><div class="stats"><div class="stat"><b id="sp">0</b><small>JOUEURS</small></div><div class="stat"><b id="st">0</b><small>TALENTS POSSÉDÉS</small></div><div class="stat"><b id="sa">0</b><small>RÉCOMPENSES AUTO</small></div><div class="stat"><b id="sd">0</b><small>POKÉMON DU DEX</small></div></div></section><section class="card" style="margin-top:16px">
 <h2>Message à copier-coller</h2><p style="font-size:12px;color:var(--m)">Les récompenses et les rappels sont regroupés par joueur. Les rappels ne vérifient pas si un talent a déjà été utilisé.</p><button type="button" class="alt" onclick="copyR()">Copier les récompenses et les rappels</button>
 <p style="font-size:11px;color:var(--m);line-height:1.5">Le résultat est généré directement sous forme de message prêt à poster sur le forum.</p>
@@ -71,7 +71,7 @@ let T=[],D=[],R=[],EGGS=[],BASE_OUTPUT="",SELECTED_EGG=-1,EGG_SPINNING=false;
 function csv(s){let first=(s.split(/\r?\n/,1)[0]||"");let sep=(first.match(/;/g)||[]).length>(first.match(/,/g)||[]).length?";":",";let a=[],r=[],c="",q=0;for(let i=0;i<s.length;i++){let x=s[i],n=s[i+1];if(x=='"'&&q&&n=='"'){c+='"';i++}else if(x=='"')q=!q;else if(x==sep&&!q){r.push(c);c=""}else if((x=='\n'||x=='\r')&&!q){if(x=='\r'&&n=='\n')i++;r.push(c);a.push(r);r=[];c=""}else c+=x}if(c||r.length){r.push(c);a.push(r)}return a.filter(r=>r.some(x=>x.trim()))}
 function obj(a){let h=a[0];return a.slice(1).map(r=>Object.fromEntries(h.map((x,i)=>[x.trim(),(r[i]||"").trim()])))}
 function n(s){return String(s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/[’‘ʼ`]/g,"'").replace(/\s+/g," ").trim()}
-function ck(v){return["true","vrai","1","x","oui","✓","✔","☑"].includes(n(v))}
+function ck(v){v=String(v??"").replace(/[\u200B-\u200D\uFEFF]/g,"");return["true","vrai","1","x","oui","✓","✔","☑"].includes(n(v))}
 function pk(a){return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function f(o,names){let k=Object.keys(o);for(let x of names){let z=k.find(y=>n(y)==n(x));if(z)return o[z]}return""}
 function name(p){return f(p,["nom","name","pokemon","pokémon"])}
@@ -97,8 +97,9 @@ const MONTHLY = {
  "pousseur de fonte":"Tu peux fabriquer un objet Dynamax ou Gigamax ce mois-ci.",
  "princesse":"Tu peux fabriquer un Orbe Téracristal ce mois-ci."
 };
-function kind(t){let x=n(t);return Object.hasOwn(AUTO,x)?'auto':Object.hasOwn(BIWEEKLY,x)?'biweekly':Object.hasOwn(MONTHLY,x)?'monthly':null}
-function autoReward(t){let x=n(t);if(x==='prevoyant')return '4 Poké Balls';if(x==="fana de l'evolution")return pk(E)||'Objet évolutif indisponible';if(x==='docteur du jurassique')return pk(F)||'Fossile indisponible';if(x==='chasseur de primes'){const a=pk(pool('commun')),b=pk(pool('peu commun')),c=pk(pool('rare'));return 'Commun (20 PO) : '+(a||'Indisponible')+' · Peu Commun (30 PO) : '+(b||'Indisponible')+' · Rare (40 PO) : '+(c||'Indisponible');}return 'Œuf à tirer avec la roulette';}
+function talentKey(t){const key=v=>n(v).replace(/[^a-z0-9]/g,"");return [...Object.keys(AUTO),...Object.keys(BIWEEKLY),...Object.keys(MONTHLY)].find(k=>key(k)===key(t))||n(t)}
+function kind(t){let x=talentKey(t);return Object.hasOwn(AUTO,x)?'auto':Object.hasOwn(BIWEEKLY,x)?'biweekly':Object.hasOwn(MONTHLY,x)?'monthly':null}
+function autoReward(t){let x=talentKey(t);if(x==='prevoyant')return '4 Poké Balls';if(x==="fana de l'evolution")return pk(E)||'Objet évolutif indisponible';if(x==='docteur du jurassique')return pk(F)||'Fossile indisponible';if(x==='chasseur de primes'){const a=pk(pool('commun')),b=pk(pool('peu commun')),c=pk(pool('rare'));return 'Commun (20 PO) : '+(a||'Indisponible')+' · Peu Commun (30 PO) : '+(b||'Indisponible')+' · Rare (40 PO) : '+(c||'Indisponible');}return 'Œuf à tirer avec la roulette';}
 function forumCard(title,inner){return `<div style="max-width:660px;margin:18px auto;padding:16px;border-radius:10px;background:var(--bg-fond,#F0F3F4);border:1px solid var(--bord-neutre,rgba(9,9,11,.10));font-family:Inter,Arial,Helvetica,sans-serif;color:var(--txt-noir-neutre,#3F515A);"><div style="padding:18px 20px;border-radius:8px;background:var(--bg-orange,#e59480);color:#fff;"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:30px;text-transform:uppercase;">${esc(title)}</div><div style="font-size:11px;font-weight:800;letter-spacing:.7px;">THEMIS TRIALS</div></div>${inner}</div>`}
 function forumPlayer(p,lines){return `<div style="margin-top:10px;padding:12px 14px;border-radius:7px;background:var(--bg-neutre,#E1E7EA);"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:21px;color:var(--txt-noir,#151B1E);">${esc(p.nm)}</div><div style="margin-top:7px;font-size:13px;line-height:1.7;">${lines.join('')}</div></div>`}
 function forumLine(t,description){return `<div><strong style="color:var(--txt-orange,#D44D2B);">${esc(t)}</strong> — ${esc(description)}</div>`}
@@ -119,7 +120,7 @@ async function load(){
   return rows;
  }
  const results=await Promise.allSettled([
-  readSheet(TU).then(rows=>{T=rows;tsEl.textContent='✓ Connecté · '+(T.length-1)+' lignes';}),
+  readSheet(TU).then(rows=>{T=rows;const i=T[0].findIndex(h=>talentKey(h)==="fana de l'evolution"); const owners=i<0?[]:T.slice(1).filter(r=>ck(r[i])).map(r=>r[0]); tsEl.textContent='✓ Connecté · '+(T.length-1)+' lignes · '+(i<0?'Colonne Fana introuvable':'Fana de l’évolution : '+owners.length+' ('+owners.join(', ')+')'); console.log('Talents reçus',T[0],owners);}),
   readSheet(DU).then(rows=>{D=obj(rows);dsEl.textContent='✓ Connecté · '+D.length+' Pokémon';document.getElementById('sd').textContent=D.length;})
  ]);
  const errors=[];
@@ -127,6 +128,7 @@ async function load(){
  if(results[1].status==='rejected'){D=[];dsEl.textContent='Erreur : '+results[1].reason.message;document.getElementById('sd').textContent=0;errors.push('Pokédex');console.error('Sheet Pokédex',results[1].reason);}
  statusEl.textContent=errors.length?'Connexion impossible : '+errors.join(' / ')+'. Vérifie le partage public et les erreurs de la console.':'Sources chargées.';
 }
+async function importTalents(input){try{const rows=csv((await input.files[0].text()).replace(/^\uFEFF/,''));if(rows.length<2||!rows[0].some(h=>talentKey(h)==="fana de l'evolution"))throw Error('CSV des talents invalide');T=rows;const i=T[0].findIndex(h=>talentKey(h)==="fana de l'evolution");const owners=T.slice(1).filter(r=>ck(r[i])).map(r=>r[0]);document.getElementById('ts').textContent='CSV local · '+(T.length-1)+' lignes · Fana : '+owners.length+' ('+owners.join(', ')+')';document.getElementById('status').textContent='CSV importé. Clique sur Générer la quinzaine.';}catch(e){document.getElementById('status').textContent=e.message;}}
 function esc(s){return String(s??"").replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]))}
 function renderEggGenerator(){
   const box=document.getElementById("eggGenerator");
@@ -186,7 +188,7 @@ function updateOutputWithEggs(){
  const heading=t=>`<div style="margin-top:8px;font-weight:800;color:var(--txt-noir,#151B1E);">${esc(t)}</div>`;
  const cards=GENERATED_PLAYERS.map(p=>{
   const lines=[];
-  if(p.auto.length){lines.push(heading('Récompenses automatiques'));for(const x of p.auto){const egg=n(x.t)==='expert en omelette'?EGGS.find(e=>e.nm===p.nm):null;lines.push(forumLine(x.t,egg?.result||x.value));}}
+  if(p.auto.length){lines.push(heading('Récompenses automatiques'));for(const x of p.auto){const egg=talentKey(x.t)==='expert en omelette'?EGGS.find(e=>e.nm===p.nm):null;lines.push(forumLine(x.t,egg?.result||x.value));}}
   if(p.biweekly.length){lines.push(heading('Cette quinzaine'));lines.push(...p.biweekly.map(x=>forumLine(x.t,x.value)));}
   if(p.monthly.length){lines.push(heading('Ce mois-ci'));lines.push(...p.monthly.map(x=>forumLine(x.t,x.value)));}
   return forumPlayer(p,lines);
@@ -210,13 +212,13 @@ function gen(){
   if(a.length)P.push({nm,a});
  }
  P.sort((a,b)=>a.nm.localeCompare(b.nm,'fr',{sensitivity:'base'}));
- EGGS=P.filter(p=>p.a.some(t=>n(t)==='expert en omelette')).map(p=>({nm:p.nm,result:''}));SELECTED_EGG=-1;renderEggGenerator();
+ EGGS=P.filter(p=>p.a.some(t=>talentKey(t)==='expert en omelette')).map(p=>({nm:p.nm,result:''}));SELECTED_EGG=-1;renderEggGenerator();
  let total=0,automatic=0;
  GENERATED_PLAYERS=[];
  const summary=[];
  for(const p of P){
   const auto=[],biweekly=[],monthly=[];
-  for(const t of p.a){total++;const k=kind(t);if(k==='auto'){automatic++;auto.push({t,value:autoReward(t)})}else if(k==='biweekly')biweekly.push({t,value:BIWEEKLY[n(t)]});else if(k==='monthly')monthly.push({t,value:MONTHLY[n(t)]})}
+  for(const t of p.a){total++;const k=kind(t);if(k==='auto'){automatic++;auto.push({t,value:autoReward(t)})}else if(k==='biweekly')biweekly.push({t,value:BIWEEKLY[talentKey(t)]});else if(k==='monthly')monthly.push({t,value:MONTHLY[talentKey(t)]})}
   GENERATED_PLAYERS.push({nm:p.nm,auto,biweekly,monthly});
   summary.push(`<div class="player"><div class="ph"><b>${esc(p.nm)}</b><span class="pill">${p.a.length} talent${p.a.length>1?'s':''}</span></div><div class="player-body">${auto.length?`<div class="reward-line"><span class="pill auto">Récompenses</span> ${auto.map(x=>esc(x.t)+' : '+esc(x.value)).join(' · ')}</div>`:''}${biweekly.length?`<div class="reward-line"><span class="pill">Quinzaine</span> ${biweekly.map(x=>esc(x.t)).join(' · ')}</div>`:''}${monthly.length?`<div class="reward-line"><span class="pill month">Mensuel</span> ${monthly.map(x=>esc(x.t)).join(' · ')}</div>`:''}</div></div>`);
  }
