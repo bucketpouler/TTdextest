@@ -103,7 +103,30 @@ function forumCard(title,inner){return `<div style="max-width:660px;margin:18px 
 function forumPlayer(p,lines){return `<div style="margin-top:10px;padding:12px 14px;border-radius:7px;background:var(--bg-neutre,#E1E7EA);"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:21px;color:var(--txt-noir,#151B1E);">${esc(p.nm)}</div><div style="margin-top:7px;font-size:13px;line-height:1.7;">${lines.join('')}</div></div>`}
 function forumLine(t,description){return `<div><strong style="color:var(--txt-orange,#D44D2B);">${esc(t)}</strong> — ${esc(description)}</div>`}
 let GENERATED_PLAYERS=[];
-async function load(){status.textContent="Lecture des Sheets…";try{let[a,b]=await Promise.all([fetch(TU).then(x=>{if(!x.ok)throw Error(x.status);return x.text()}),fetch(DU).then(x=>{if(!x.ok)throw Error(x.status);return x.text()})]);T=csv(a);D=obj(csv(b));ts.textContent="✓ Connecté · "+(T.length-1)+" lignes";ds.textContent="✓ Connecté · "+D.length+" Pokémon";sd.textContent=D.length;status.textContent="Sources chargées."}catch(e){status.textContent="Erreur de lecture. Vérifie que les deux Sheets sont accessibles par lien. ("+e.message+")"}}
+async function load(){
+ const statusEl=document.getElementById('status');
+ const tsEl=document.getElementById('ts');
+ const dsEl=document.getElementById('ds');
+ statusEl.textContent='Lecture des Sheets…';
+ tsEl.textContent=dsEl.textContent='Chargement…';
+ async function readSheet(url){
+  const response=await fetch(url+'&_='+Date.now(),{cache:'no-store',credentials:'omit'});
+  if(!response.ok)throw Error('HTTP '+response.status);
+  const text=await response.text();
+  if(/^\s*</.test(text))throw Error('Page HTML reçue au lieu du CSV : vérifier le partage du Sheet');
+  const rows=csv(text.replace(/^\uFEFF/,''));
+  if(rows.length<2||rows[0].length<2)throw Error('CSV vide ou invalide');
+  return rows;
+ }
+ const results=await Promise.allSettled([
+  readSheet(TU).then(rows=>{T=rows;tsEl.textContent='✓ Connecté · '+(T.length-1)+' lignes';}),
+  readSheet(DU).then(rows=>{D=obj(rows);dsEl.textContent='✓ Connecté · '+D.length+' Pokémon';document.getElementById('sd').textContent=D.length;})
+ ]);
+ const errors=[];
+ if(results[0].status==='rejected'){T=[];tsEl.textContent='Erreur : '+results[0].reason.message;errors.push('Joueurs & talents');console.error('Sheet talents',results[0].reason);}
+ if(results[1].status==='rejected'){D=[];dsEl.textContent='Erreur : '+results[1].reason.message;document.getElementById('sd').textContent=0;errors.push('Pokédex');console.error('Sheet Pokédex',results[1].reason);}
+ statusEl.textContent=errors.length?'Connexion impossible : '+errors.join(' / ')+'. Vérifie le partage public et les erreurs de la console.':'Sources chargées.';
+}
 function esc(s){return String(s??"").replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]))}
 function renderEggGenerator(){
   const box=document.getElementById("eggGenerator");
@@ -177,6 +200,7 @@ async function copyEgg(i){
   try{await navigator.clipboard.writeText(x);status.textContent="Résultat de l’œuf copié !"}catch{prompt("Copie :",x)}
 }
 function gen(){
+ if(!D.length){document.getElementById("status").textContent="Le Pokédex doit être chargé avant la génération.";return;}
  if(EGG_SPINNING)return;
  if(T.length<2){document.getElementById('status').textContent='Le tableau n’est pas encore chargé.';return;}
  const h=T[0],P=[];
