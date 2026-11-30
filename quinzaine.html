@@ -49,7 +49,7 @@
     </div>
     <div class="egg-stage">
       <div class="egg-stage-label">Joueur sélectionné</div>
-      <div class="egg-stage-player" id="eggStagePlayer">—</div>
+      <div class="egg-stage-player" id="eggStagePlayer">-</div>
       <div class="egg-wheel" id="eggWheel">
         <div class="egg-wheel-pointer"></div>
         <div class="egg-wheel-text" id="eggWheelText">🥚 Prêt pour le tirage</div>
@@ -76,7 +76,19 @@ function pk(a){return a.length?a[Math.floor(Math.random()*a.length)]:null}
 function f(o,names){let k=Object.keys(o);for(let x of names){let z=k.find(y=>n(y)==n(x));if(z)return o[z]}return""}
 function name(p){return f(p,["nom","name","pokemon","pokémon"])}
 function rar(p){return n(f(p,["rare","rareté","rarete","rarity"]))}
-function pool(x){x=n(x);return D.filter(p=>{let r=rar(p);return x=="rare"?(r=="rare"||r=="paradoxe"||r=="paradox"):x=="peu commun"?(r=="peu commun"||r=="peu-commun"||r=="uncommon"):(r=="commun"||r=="common")}).map(name).filter(Boolean)}
+function pool(x){
+ x=n(x);
+ const empty=v=>["","-","–","—","aucune","aucun","non","n/a","0"].includes(n(v));
+ return D.filter(p=>{
+  const r=rar(p);
+  const zone=f(p,["zone","zones","zone de capture","zones de capture"]);
+  const pre=f(p,["pré-évolution","pré évolution","pré-évo","pré évo","préévolution","pre_evolution","prevo","pre-evolution","pre_evo"]);
+  if(empty(zone)||!empty(pre)||r.includes("paradox"))return false;
+  if(x==="rare")return r==="rare";
+  if(x==="peu commun")return ["peu commun","peu-commun","uncommon"].includes(r);
+  return ["commun","common"].includes(r);
+ }).map(name).filter(Boolean);
+}
 function access(){return D.filter(p=>f(p,["zone","zones","zone de capture"]).trim()).map(name).filter(Boolean)}
 const AUTO = {"prevoyant":"4 Poké Balls", "expert en omelette":"", "docteur du jurassique":"", "chasseur de primes":""};
 const BIWEEKLY = {
@@ -103,7 +115,7 @@ function kind(t){let x=talentKey(t);return Object.hasOwn(AUTO,x)?'auto':Object.h
 function autoReward(t){let x=talentKey(t);if(x==='prevoyant')return '4 Poké Balls';if(x==='docteur du jurassique')return pk(F)||'Fossile indisponible';if(x==='chasseur de primes'){const a=pk(pool('commun')),b=pk(pool('peu commun')),c=pk(pool('rare'));return 'Commun (20 PO) : '+(a||'Indisponible')+' · Peu Commun (30 PO) : '+(b||'Indisponible')+' · Rare (40 PO) : '+(c||'Indisponible');}return 'Œuf à tirer avec la roulette';}
 function forumCard(title,inner){return `<div style="max-width:660px;margin:18px auto;padding:16px;border-radius:10px;background:var(--bg-fond,#F0F3F4);border:1px solid var(--bord-neutre,rgba(9,9,11,.10));font-family:Inter,Arial,Helvetica,sans-serif;color:var(--txt-noir-neutre,#3F515A);"><div style="padding:18px 20px;border-radius:8px;background:var(--bg-orange,#e59480);color:#fff;"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:30px;text-transform:uppercase;">${esc(title)}</div><div style="font-size:11px;font-weight:800;letter-spacing:.7px;">THEMIS TRIALS</div></div>${inner}</div>`}
 function forumPlayer(p,lines){return `<div style="margin-top:10px;padding:12px 14px;border-radius:7px;background:var(--bg-neutre,#E1E7EA);"><div style="font-family:Coolvetica,Arial,sans-serif;font-size:21px;color:var(--txt-noir,#151B1E);">${esc(p.nm)}</div><div style="margin-top:7px;font-size:13px;line-height:1.7;">${lines.join('')}</div></div>`}
-function forumLine(t,description){return `<div><strong style="color:var(--txt-orange,#D44D2B);">${esc(t)}</strong> — ${esc(description)}</div>`}
+function forumLine(t,description){return `<div><strong style="color:var(--txt-orange,#D44D2B);">${esc(t)}</strong>${description?": "+esc(description):""}</div>`}
 let GENERATED_PLAYERS=[];
 async function load(){
  const statusEl=document.getElementById('status');
@@ -151,7 +163,7 @@ function selectEgg(i){
 function updateEggStage(){
   const player=document.getElementById("eggStagePlayer"),text=document.getElementById("eggWheelText"),spin=document.getElementById("eggSpinButton"),copy=document.getElementById("eggCopyButton");
   if(SELECTED_EGG<0||!EGGS[SELECTED_EGG]){
-    player.textContent="—";text.textContent="🥚 Prêt pour le tirage";spin.disabled=true;copy.disabled=true;return;
+    player.textContent="-";text.textContent="🥚 Prêt pour le tirage";spin.disabled=true;copy.disabled=true;return;
   }
   const e=EGGS[SELECTED_EGG];
   player.textContent=e.nm;
@@ -189,17 +201,17 @@ function updateOutputWithEggs(){
  const heading=t=>`<div style="margin-top:8px;font-weight:800;color:var(--txt-noir,#151B1E);">${esc(t)}</div>`;
  const cards=GENERATED_PLAYERS.map(p=>{
   const lines=[];
-  if(p.auto.length){lines.push(heading('Récompenses automatiques'));for(const x of p.auto){const egg=talentKey(x.t)==='expert en omelette'?EGGS.find(e=>e.nm===p.nm):null;lines.push(forumLine(x.t,egg?.result||x.value));}}
-  if(p.biweekly.length){lines.push(heading('Cette quinzaine'));lines.push(...p.biweekly.map(x=>forumLine(x.t,x.value)));}
-  if(p.monthly.length){lines.push(heading('Ce mois-ci'));lines.push(...p.monthly.map(x=>forumLine(x.t,x.value)));}
+  if(p.auto.length){for(const x of p.auto){const egg=talentKey(x.t)==='expert en omelette'?EGGS.find(e=>e.nm===p.nm):null;lines.push(forumLine(x.t,egg?.result||x.value));}}
+  if(p.biweekly.length){lines.push(heading('Cette quinzaine'));lines.push(...p.biweekly.map(x=>forumLine(x.t,"")));}
+  if(p.monthly.length){lines.push(heading('Ce mois-ci'));lines.push(...p.monthly.map(x=>forumLine(x.t,"")));}
   return forumPlayer(p,lines);
  });
- document.getElementById('output').value=forumCard('Récompenses et rappels de la quinzaine','<div style="padding:10px 4px;font-size:12px;line-height:1.6;">Les rappels sont informatifs et ne confirment pas que les talents sont encore disponibles.</div>'+(cards.join('')||'<p>Aucun talent correspondant coché.</p>'));
+ document.getElementById('output').value=forumCard('Récompenses et rappels de la quinzaine',(cards.join('')||'<p>Aucun talent correspondant coché.</p>'));
 }
 async function copyEgg(i){
   let e=EGGS[i];
   if(!e||!e.result)return;
-  let x=e.nm+" — Expert en Omelette : "+e.result;
+  let x=e.nm+" : Expert en Omelette : "+e.result;
   try{await navigator.clipboard.writeText(x);status.textContent="Résultat de l’œuf copié !"}catch{prompt("Copie :",x)}
 }
 function gen(){
