@@ -291,14 +291,15 @@
     <article class="tool-card">
       <h2>🎁 Générateur — Talent Parieur</h2>
       <p class="intro">
-        Tire un Pokémon aléatoire autorisé, un rang compris entre D et le rang du membre,
-        son statut chromatique et l'un des 150 surnoms disponibles.
+        Tire un Pokémon aléatoire autorisé, un rang selon les probabilités du rang du membre,
+        son statut chromatique et l'un des 150 surnoms disponibles. Le Pokémon a 10 % de chances
+        de dépasser le rang du membre d’un rang (sauf au rang X).
       </p>
 
       <div class="rules">
         <div class="rule">🚫 Aucun légendaire</div>
         <div class="rule">🚫 Aucun Paradoxe</div>
-        <div class="rule">⭐ Rang D → rang membre</div>
+        <div class="rule">⭐ 10 % de rang supérieur (hors X)</div>
         <div class="rule">✨ 10 % chromatique</div>
       </div>
 
@@ -339,9 +340,18 @@
   </section>
 </main>
 
+<script src="https://bucketpouler.github.io/TTdextest/themis-sheets.js"></script>
 <script>
 const SHEET_URL = "https://opensheet.elk.sh/1_inTvzxt5GKfwj9OiofOH8kprf-fcjL6Jea0G1VzDww/Sheet1";
 const RANKS = ["D", "C", "B", "A", "S", "X"];
+const RANK_PROBABILITIES = {
+  D: [90, 10,  0,  0,  0,  0],
+  C: [45, 45, 10,  0,  0,  0],
+  B: [25, 30, 35, 10,  0,  0],
+  A: [10, 20, 30, 30, 10,  0],
+  S: [ 5, 10, 15, 30, 30, 10],
+  X: [ 5, 10, 15, 20, 25, 25]
+};
 const SHINY_CHANCE = 0.10;
 
 const NICKNAMES = [
@@ -590,9 +600,16 @@ function randomItem(list) {
   return list[Math.floor(Math.random() * list.length)];
 }
 
-function randomRank(maxRank) {
-  const maxIndex = Math.max(0, RANKS.indexOf(maxRank));
-  return RANKS[Math.floor(Math.random() * (maxIndex + 1))];
+function randomRank(memberRank) {
+  const weights = RANK_PROBABILITIES[memberRank];
+  if (!weights) throw new Error("Rang du membre invalide.");
+  const roll = Math.floor(Math.random() * 100);
+  let cumulative = 0;
+  for (let i = 0; i < RANKS.length; i++) {
+    cumulative += weights[i];
+    if (roll < cumulative) return RANKS[i];
+  }
+  throw new Error("Probabilités de rang invalides.");
 }
 
 function escapeHtml(value) {
