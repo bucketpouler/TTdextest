@@ -635,8 +635,10 @@ function ballMultiplier(ballId,pokemon,rank,conditions={}){
   }
   return b.max;
 }
-function captureChanceWithBall(base,ballId,pokemon,rank,conditions={}){
-  return Math.min(100,Math.max(0,base*ballMultiplier(ballId,pokemon,rank,conditions)));
+function captureChanceWithBall(base,ballId,pokemon,rank,conditions={},amiBonus=0){
+  // Ami des Pokémon est un bonus fixe de +10 points, jamais multiplié par la Ball.
+  const multiplier=ballMultiplier(ballId,pokemon,rank,conditions);
+  return Math.min(100,Math.max(0,(base-amiBonus)*multiplier+amiBonus));
 }
 function ballConditionHtml(prefix,ballId,conditions={}){
   const labels={lune:["moon","Évolution par Pierre Lune"],bis:["repeat","Espèce déjà enregistrée dans le Pokédex du personnage"],ultra:["beast","Pokémon Ultra-Chimère"]};
@@ -683,7 +685,7 @@ function renderEncounterBall(index){
   if(cond)cond.innerHTML=ballConditionHtml(`updateEncounterBallCondition(${index})`,r.ballId,r.ballConditions);
   const sprite=document.getElementById(`encounterBallSprite-${index}`);
   if(sprite)sprite.src=ballById(r.ballId).sprite;
-  const rate=captureChanceWithBall(r.captureChance,r.ballId,r.pokemon,r.rank,r.ballConditions);
+  const rate=captureChanceWithBall(r.captureChance,r.ballId,r.pokemon,r.rank,r.ballConditions,r.amiPokemonBonus||0);
   const info=document.getElementById(`encounterBallRate-${index}`);
   if(info)info.textContent=`×${ballMultiplier(r.ballId,r.pokemon,r.rank,r.ballConditions)} · ${rate}% (base ${r.captureChance}%)`;
   const out=document.getElementById(`captureResult-${index}`);
@@ -697,7 +699,7 @@ function updateEncounterBallCondition(index){
 }
 function getEncounterFinalChance(index){
   const r=getEncounterBallState(index);
-  return captureChanceWithBall(r.captureChance,r.ballId,r.pokemon,r.rank,r.ballConditions);
+  return captureChanceWithBall(r.captureChance,r.ballId,r.pokemon,r.rank,r.ballConditions,r.amiPokemonBonus||0);
 }
 
 
@@ -854,7 +856,7 @@ function getManualCaptureChance(pokemon){
   const auraFarmer = document.getElementById("captureAuraFarmer")?.checked || false;
   const amiPokemon = document.getElementById("captureAmiPokemon")?.checked || false;
   const base=Math.min(getCaptureChanceByRarity(rarity, rank, auraFarmer) + (amiPokemon ? 10 : 0), 100);
-  return captureChanceWithBall(base,document.getElementById("captureBallSelect")?.value||"poke",pokemon,rank,getManualBallConditions());
+  return captureChanceWithBall(base,document.getElementById("captureBallSelect")?.value||"poke",pokemon,rank,getManualBallConditions(),amiPokemon?10:0);
 }
 
 function renderCapturePreview(){
@@ -1335,6 +1337,7 @@ function generateWeeklyParadoxEncounter(){
     isShiny: rollShiny(talents),
     rank,
     captureChance,
+    amiPokemonBonus: talents.amiPokemon ? 10 : 0,
     paradoxZone: lastWeeklyParadoxDraw.zone
   }];
 
@@ -1524,7 +1527,8 @@ function generateEncounter(){
       pokemon,
       isShiny: rollShiny(talents),
       rank,
-      captureChance
+      captureChance,
+      amiPokemonBonus: talents.amiPokemon ? 10 : 0
     });
   }
 
@@ -2471,6 +2475,9 @@ function runTests(){
   console.assert(!("X" in RANK_TABLE_AURA.A), "Aura Farmer A ne doit pas permettre le rang X");
   console.assert(getCaptureChance({ spawn: "commun" }, "C", { auraFarmer: false }) === 65, "Test capture commun C échoué");
   console.assert(getCaptureChance({ spawn: "rare" }, "X", { auraFarmer: true }) === 5, "Test capture minimum échoué");
+  console.assert(captureChanceWithBall(80,"super",{},"D",{},10) === 115-15, "Test +10 non multiplié et plafond 100 échoué");
+  console.assert(captureChanceWithBall(50,"hyper",{},"D",{},10) === 90, "Test Ami des Pokémon : (40 × 2) + 10 = 90 échoué");
+  console.assert(captureChanceWithBall(50,"hyper",{},"D") === 100, "Test sans Ami des Pokémon : 50 × 2 = 100 échoué");
   console.assert(CAPTURE_TABLE.commun.C === 65, "Test table capture manuelle C échoué");
   console.assert(CAPTURE_TABLE.commun.D === 70, "Test capture commun D échoué");
   console.assert(CAPTURE_TABLE.peucommun.D === 55, "Test capture peu commun D échoué");
