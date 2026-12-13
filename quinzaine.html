@@ -29,7 +29,7 @@
 .egg-empty{padding:30px;text-align:center;color:var(--m);font-size:12px}
 @media(max-width:800px){.egg-live{grid-template-columns:1fr}.egg-stage{min-height:320px}.egg-head{align-items:flex-start;flex-direction:column}}
 .copy-switch{display:grid;grid-template-columns:1fr 1fr;gap:10px}.copy-switch button{margin-top:0}.ph{align-items:center;gap:10px}.pill{display:inline-block;font-size:10px;font-weight:800;border-radius:20px;padding:5px 9px;background:#e1e7ea;color:#3f515a}.pill.auto{background:#f8e4dc;color:#b14e33}.pill.month{background:#e1edf2;color:#477d94}.reward-line{margin:5px 0}.player-body{padding:13px 16px;background:#f0f3f4;line-height:1.7}.player-body strong{color:#151b1e}#status{font-size:11px;color:var(--m);margin-top:14px;line-height:1.5}@media(max-width:800px){.grid{grid-template-columns:1fr}.side{position:static}.talents{grid-template-columns:1fr}.stats{grid-template-columns:1fr 1fr}}</style></head>
-<body><div class="w"><div class="hero"><small>THEMIS TRIALS · OUTIL STAFF</small><h1>Talents de la quinzaine</h1><p>Lecture automatique du tableau joueurs/talents et du Pokédex. 5 talents à récompense automatique et rappels personnalisés. Les œufs sont tirés séparément avec la roulette.</p></div>
+<body><div class="w"><div class="hero"><small>THEMIS TRIALS · OUTIL STAFF</small><h1>Talents de la quinzaine</h1><p>Lecture automatique du tableau joueurs/talents et du Pokédex. 4 talents à récompense automatique et rappels personnalisés. Les œufs sont tirés séparément avec la roulette.</p></div>
 <div class="grid"><aside class="card side"><h2>Sources</h2><div class="src"><b>Joueurs & talents</b><span id="ts">Chargement…</span></div><div class="src"><b>Pokédex</b><span id="ds">Chargement…</span></div><label style="display:block;margin-top:12px;font-weight:bold">Importer le CSV des talents (facultatif)<input type="file" accept=".csv,text/csv" onchange="importTalents(this)" style="width:100%;margin-top:6px"></label><button onclick="gen()">Générer la quinzaine</button><button class="alt" onclick="copyR()">Copier les résultats</button><button class="ghost" onclick="load()">Recharger les Sheets</button><div id="status">Connexion aux Google Sheets…</div></aside>
 <main><section class="card"><h2>Résumé</h2><div class="stats"><div class="stat"><b id="sp">0</b><small>JOUEURS</small></div><div class="stat"><b id="st">0</b><small>TALENTS POSSÉDÉS</small></div><div class="stat"><b id="sa">0</b><small>RÉCOMPENSES AUTO</small></div><div class="stat"><b id="sd">0</b><small>POKÉMON DU DEX</small></div></div></section><section class="card" style="margin-top:16px">
 <h2>Message à copier-coller</h2><p style="font-size:12px;color:var(--m)">Les récompenses et les rappels sont regroupés par joueur. Les rappels ne vérifient pas si un talent a déjà été utilisé.</p><button type="button" class="alt" onclick="copyR()">Copier les récompenses et les rappels</button>
@@ -92,23 +92,26 @@ function pool(x){
 function access(){return D.filter(p=>f(p,["zone","zones","zone de capture"]).trim()).map(name).filter(Boolean)}
 const AUTO = {"prevoyant":"4 Poké Balls", "expert en omelette":"", "docteur du jurassique":"", "chasseur de primes":""};
 const BIWEEKLY = {
- "fana de l'evolution":"Tu peux obtenir un objet évolutif de ton choix.",
- "chef":"Tu peux cuisiner un plat aléatoire.",
- "pensionnaire":"Tu peux demander une reproduction entre deux Pokémon de joueurs.",
- "passeur de savoir":"Tu peux prêter temporairement un talent de rang D ou C à un autre joueur.",
- "mentor":"Tu peux offrir une montée de rang D → C à un autre joueur.",
- "graveur de cd":"Tu peux fabriquer une CT à usage unique.",
- "donneur de capacites":"Tu peux enseigner une attaque de reproduction / donneur de capacités.",
- "professeur pokemon":"Tu peux proposer une mission de recherche à d’autres joueurs.",
- "ct douteuse":"Tu peux enseigner une attaque normalement inaccessible à un Pokémon (validation du staff).",
- "transmission":"Tu peux offrir à un autre joueur le bénéfice d’un talent à utilisation unique de rang A ou inférieur.",
- "aimant a raretes":"Tu peux demander une apparition tirée uniquement parmi les Pokémon Peu Communs et Rares."
+  "maitre des hautes herbes": "Une fois par quinzaine, permet de fabriquer 1 ticket Apparition.",
+  "pensionnaire": "Permet, une fois par quinzaine, de faire se reproduire deux Pokémon de joueurs, à condition d'en posséder au moins un, avec 50 % de chances d'hériter de chacun des deux parents (sauf si l'un des deux est Métamorph).",
+  "fana de l'evolution": "Permet d'obtenir 1 objet évolutif par quinzaine.",
+  "passeur de savoir": "Une fois par quinzaine, permet à un autre joueur de profiter temporairement d'un de vos talents de rang D ou C.",
+  "mentor": "Permet, une fois par quinzaine, d’offrir une augmentation gratuite de rang D → C à un autre joueur.",
+  "graveur de cd": "Une fois par quinzaine, permet de fabriquer 1 CT utilisable une fois.",
+  "donneur de capacites": "Permet d'enseigner une attaque de reproduction / donneur de capacité 1 fois par quinzaine.",
+  "empreinte": "Une fois par quinzaine, lorsque vous échangez ou vendez un Pokémon à un autre joueur, vous pouvez lui apprendre deux capacités au choix parmi CT, attaque de reproduction / donneur de capacité avant son départ.",
+  "professeur pokemon": "Une fois par quinzaine, permet de proposer une mission de recherche à d’autres joueurs ; lorsqu’elle est accomplie pour la première fois, le chercheur et le participant sont tous deux récompensés. (30 PO chacun.)",
+  "ct douteuse": "Permet d’apprendre n’importe quelle attaque (sauf légendaire et attaque signature, à valider au cas par cas avec le staff) à n’importe quel Pokémon, même s'il ne l'apprend pas. Une fois par quinzaine. Pour soi-même.",
+  "imprimeur": "Une fois par quinzaine, permet de fabriquer 1 ticket Chromatique.",
+  "transmission": "Une fois par quinzaine, permet d'offrir gratuitement à un autre joueur le bénéfice d'un de ses talents à utilisation unique de rang A ou inférieur. (Ex : Expert en Omelette, Recyclage, Fana de l’évolution)",
+  "aimant a raretes": "Une fois par quinzaine, une apparition du personnage est tirée uniquement parmi les Pokémon Peu Communs et Rares de la zone, en conservant leur proportion relative."
 };
 const MONTHLY = {
- "cristalliseur":"Tu peux fabriquer un Cristal Z ce mois-ci.",
- "joaillier":"Tu peux fabriquer une Méga-Gemme ce mois-ci.",
- "pousseur de fonte":"Tu peux fabriquer un objet Dynamax ou Gigamax ce mois-ci.",
- "princesse":"Tu peux fabriquer un Orbe Téracristal ce mois-ci."
+  "coup de main": "Une fois par mois, vous pouvez transférer gratuitement l'une des capacités apprises par CT de votre Pokémon vers un autre Pokémon compatible appartenant à un autre joueur.",
+  "cristalliseur": "Une fois par mois, permet de fabriquer un Cristal Z.",
+  "joaillier": "Une fois par mois, permet de fabriquer une Méga-Gemme.",
+  "pousseur de fonte": "Une fois par mois, permet de fabriquer un objet Dynamax ou Gigamax.",
+  "princesse": "Une fois par mois, permet de fabriquer un Orbe Téracristal."
 };
 function talentKey(t){const key=v=>n(v).replace(/[^a-z0-9]/g,"");return [...Object.keys(AUTO),...Object.keys(BIWEEKLY),...Object.keys(MONTHLY)].find(k=>key(k)===key(t))||n(t)}
 function kind(t){let x=talentKey(t);return Object.hasOwn(AUTO,x)?'auto':Object.hasOwn(BIWEEKLY,x)?'biweekly':Object.hasOwn(MONTHLY,x)?'monthly':null}
@@ -133,7 +136,7 @@ async function load(){
   return rows;
  }
  const results=await Promise.allSettled([
-  readSheet(TU).then(rows=>{T=rows;const i=T[0].findIndex(h=>talentKey(h)==="fana de l'evolution"); const owners=i<0?[]:T.slice(1).filter(r=>ck(r[i])).map(r=>r[0]); tsEl.textContent='✓ Connecté · '+(T.length-1)+' lignes · '+(i<0?'Colonne Fana introuvable':'Fana de l’évolution : '+owners.length+' ('+owners.join(', ')+')'); console.log('Talents reçus',T[0],owners);}),
+  readSheet(TU).then(rows=>{T=rows;tsEl.textContent=talentSourceLabel(rows,'✓ Connecté');}),
   readSheet(DU).then(rows=>{D=obj(rows);dsEl.textContent='✓ Connecté · '+D.length+' Pokémon';document.getElementById('sd').textContent=D.length;})
  ]);
  const errors=[];
@@ -141,7 +144,17 @@ async function load(){
  if(results[1].status==='rejected'){D=[];dsEl.textContent='Erreur : '+results[1].reason.message;document.getElementById('sd').textContent=0;errors.push('Pokédex');console.error('Sheet Pokédex',results[1].reason);}
  statusEl.textContent=errors.length?'Connexion impossible : '+errors.join(' / ')+'. Vérifie le partage public et les erreurs de la console.':'Sources chargées.';
 }
-async function importTalents(input){try{const rows=csv((await input.files[0].text()).replace(/^\uFEFF/,''));if(rows.length<2||!rows[0].some(h=>talentKey(h)==="fana de l'evolution"))throw Error('CSV des talents invalide');T=rows;const i=T[0].findIndex(h=>talentKey(h)==="fana de l'evolution");const owners=T.slice(1).filter(r=>ck(r[i])).map(r=>r[0]);document.getElementById('ts').textContent='CSV local · '+(T.length-1)+' lignes · Fana : '+owners.length+' ('+owners.join(', ')+')';document.getElementById('status').textContent='CSV importé. Clique sur Générer la quinzaine.';}catch(e){document.getElementById('status').textContent=e.message;}}
+function talentSourceLabel(rows,prefix){
+ const count=rows[0].filter(h=>kind(h)).length;
+ return prefix+' · '+(rows.length-1)+' lignes · '+count+' colonnes de talents périodiques reconnues';
+}
+async function importTalents(input){try{
+ if(!input.files.length)return;
+ const rows=csv((await input.files[0].text()).replace(/^\uFEFF/,''));
+ if(rows.length<2||!rows[0].some(h=>kind(h)))throw Error('CSV joueurs/talents invalide : aucune colonne de talent périodique reconnue');
+ T=rows;document.getElementById('ts').textContent=talentSourceLabel(rows,'CSV local');
+ document.getElementById('status').textContent='CSV importé. Clique sur Générer la quinzaine.';
+}catch(e){document.getElementById('status').textContent=e.message;}}
 function esc(s){return String(s??"").replace(/[&<>"]/g,x=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[x]))}
 function renderEggGenerator(){
   const box=document.getElementById("eggGenerator");
@@ -175,7 +188,7 @@ function updateEggStage(){
 function spinEgg(){
   if(EGG_SPINNING||SELECTED_EGG<0||!EGGS[SELECTED_EGG])return;
   const candidates=access();
-  if(!candidates.length){status.textContent="Aucun Pokémon disponible pour le tirage des œufs.";return}
+  if(!candidates.length){document.getElementById("status").textContent="Aucun Pokémon disponible pour le tirage des œufs.";return}
   EGG_SPINNING=true;
   const wheel=document.getElementById("eggWheel"),text=document.getElementById("eggWheelText"),spin=document.getElementById("eggSpinButton"),copy=document.getElementById("eggCopyButton");
   wheel.classList.add("is-spinning");spin.disabled=true;copy.disabled=true;
@@ -189,7 +202,7 @@ function spinEgg(){
     wheel.classList.remove("is-spinning");
     updateOutputWithEggs();
     renderEggGenerator();
-    status.textContent="Œuf tiré pour "+EGGS[SELECTED_EGG].nm+" et ajouté au post de la quinzaine.";
+    document.getElementById("status").textContent="Œuf tiré pour "+EGGS[SELECTED_EGG].nm+" et ajouté au post de la quinzaine.";
   }
   requestAnimationFrame(tick);
 }
@@ -212,7 +225,7 @@ async function copyEgg(i){
   let e=EGGS[i];
   if(!e||!e.result)return;
   let x=e.nm+" : Expert en Omelette : "+e.result;
-  try{await navigator.clipboard.writeText(x);status.textContent="Résultat de l’œuf copié !"}catch{prompt("Copie :",x)}
+  try{await navigator.clipboard.writeText(x);document.getElementById("status").textContent="Résultat de l’œuf copié !"}catch{prompt("Copie :",x)}
 }
 function gen(){
  if(!D.length){document.getElementById("status").textContent="Le Pokédex doit être chargé avant la génération.";return;}
@@ -242,5 +255,5 @@ function gen(){
  updateOutputWithEggs();
  document.getElementById('status').textContent='Génération terminée. Les œufs seront ajoutés après chaque tirage.';
 }
-async function copyR(){let x=document.getElementById("output").value;if(!x)return;try{await navigator.clipboard.writeText(x);status.textContent="Code forum copié !"}catch{prompt("Copie :",x)}}load();
+async function copyR(){let x=document.getElementById("output").value;if(!x)return;try{await navigator.clipboard.writeText(x);document.getElementById("status").textContent="Code forum copié !"}catch{prompt("Copie :",x)}}load();
 </script></body></html>
