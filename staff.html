@@ -1456,7 +1456,7 @@ function pickEncounterPokemon(pool, paradoxes, talents){
   const candidates = regularPool.filter(p => getRarityKey(p) === rarity);
   const tracking = talents.traqueur && paradoxPool.length > 0;
   if(rarity === "rare"){
-    if(tracking && (Math.random() < 0.5 || !candidates.length)) return randomItem(paradoxPool);
+    if(tracking && (Math.random() < 0.75 || !candidates.length)) return randomItem(paradoxPool);
     if(!tracking) candidates.push(...paradoxPool);
   }
   if(candidates.length) return randomItem(candidates);
@@ -1553,7 +1553,7 @@ function generateEncounter(){
     talents.amiPokemon ? "Ami des Pokémon : +10 capture" : null,
     talents.recyclage ? "Recyclage : 30%" : null,
     talents.radar ? "Radar : 50/35/15" : null,
-    talents.traqueur ? "Traqueur : 50% Paradoxe sur un Rare" : null,
+    talents.traqueur ? "Traqueur : 75% Paradoxe sur un Rare" : null,
     talents.aimantRaretes ? "Aimant à raretés : 70% Peu Commun / 30% Rare" : null
   ].filter(Boolean).join(" • ");
 
