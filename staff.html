@@ -1057,10 +1057,8 @@ function getEncounterCount(talents){
 
 function rollShiny(talents){
   if(talents.forceShiny) return true;
-
-  // Sans Shasseur : 91–100 = 10 %. Avec Shasseur : 86–100 = 15 %.
-  const roll = Math.floor(Math.random() * 100) + 1;
-  return talents.shasseur ? roll >= 86 : roll >= 91;
+  // Sans Shasseur : 1/15. Avec Shasseur : 1/10.
+  return Math.random() < (talents.shasseur ? 1/10 : 1/15);
 }
 
 function weightedRankFromTable(table){
@@ -1559,7 +1557,7 @@ function generateEncounter(){
     talents.auraFarmer ? "Aura Farmer actif : rang amélioré, maximum +1" : "Aura Farmer inactif",
     talents.forceShiny
       ? "Shiny garanti : 100%"
-      : (talents.shasseur ? "Shasseur actif : shiny 15%" : "Shiny : 10%"),
+      : (talents.shasseur ? "Shasseur actif : shiny 1/10" : "Shiny : 1/15"),
     talents.battleRoyale ? "Battle Royale actif" : "Battle Royale inactif",
     talents.amiPokemon ? "Ami des Pokémon : +10 capture" : null,
     talents.recyclage ? "Recyclage : 30%" : null,
