@@ -772,7 +772,7 @@ async function loadData(){
   });
   allZones = [...uniqueZones.values()].sort((a, b) => a.localeCompare(b, "fr"));
   allTypes = [...new Set(allPokemon.flatMap(p => [getType1(p), getType2(p)]).filter(Boolean))].sort();
-  typePairs = buildOptimizedTypePairs();
+  typePairs = buildFixedTypePairs();
 
   fillSelect("zoneSelect", allZones, "Toutes les zones");
   fillSelect("zoneInspect", allZones, "Choisir une zone");
@@ -1164,7 +1164,8 @@ function tryCapture(index){
 }
 
 function pokemonHasAnyType(p, types){
-  return types.includes(getType1(p)) || types.includes(getType2(p));
+  const normalized = types.map(normalizeName);
+  return normalized.includes(normalizeName(getType1(p))) || normalized.includes(normalizeName(getType2(p)));
 }
 
 function pokemonMiniHtml(result, index){
@@ -1652,23 +1653,22 @@ function getSortedTypeCounts(){
   return Object.entries(getTypeCounts()).sort((a, b) => a[1] - b[1]);
 }
 
-function buildOptimizedTypePairs(){
-  const sorted = getSortedTypeCounts();
-  const pairs = [];
-  let left = 0;
-  let right = sorted.length - 1;
-
-  while(left < right){
-    const types = [sorted[left][0], sorted[right][0]];
-    pairs.push({
-      types,
-      poolCount: allPokemon.filter(p => pokemonHasAnyType(p, types)).length
-    });
-    left++;
-    right--;
-  }
-
-  return pairs.sort((a, b) => a.poolCount - b.poolCount);
+function buildFixedTypePairs(){
+  const pairs = [
+    ["Roche", "Sol"],
+    ["Combat", "Feu"],
+    ["Dragon", "Insecte"],
+    ["Acier", "Poison"],
+    ["Ténèbres", "Psy"],
+    ["Spectre", "Vol"],
+    ["Fée", "Normal"],
+    ["Électrik", "Plante"],
+    ["Glace", "Eau"]
+  ];
+  return pairs.map(types => ({
+    types,
+    poolCount: allPokemon.filter(p => pokemonHasAnyType(p, types)).length
+  }));
 }
 
 function renderTypeBalance(){
