@@ -730,7 +730,13 @@ const TYPE_COLORS = {
 function typeBadgeColor(t){ return TYPE_COLORS[(t || "").toLowerCase()] || "#6aa9c4"; }
 
 function normalizeText(value){ return (value || "").toString().trim(); }
-function normalizeName(value){ return normalizeText(value).toLowerCase(); }
+function normalizeName(value){
+  return normalizeText(value)
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\s+/g, " ")
+    .toLowerCase();
+}
 function getPokemonName(p){ return p.french || p.nom || p.name || "Nom inconnu"; }
 function getType1(p){ return p["type 1"] || p.type1 || ""; }
 function getType2(p){ return p["type 2"] || p.type2 || ""; }
@@ -756,11 +762,15 @@ async function loadData(){
     return clean;
   }).filter(p => p.id || p.french || p.nom || p.name);
 
-  allZones = [...new Set(
-    allPokemon
-      .flatMap(getZones)
-      .filter(zone => normalizeName(zone) !== "paradoxe")
-  )].sort();
+  const uniqueZones = new Map();
+  allPokemon.flatMap(getZones).forEach(zone => {
+    const key = normalizeName(zone);
+    if (!key || key === "paradoxe") return;
+    if (!uniqueZones.has(key) || /[\u0300-\u036f]/.test(zone.normalize("NFD"))) {
+      uniqueZones.set(key, zone);
+    }
+  });
+  allZones = [...uniqueZones.values()].sort((a, b) => a.localeCompare(b, "fr"));
   allTypes = [...new Set(allPokemon.flatMap(p => [getType1(p), getType2(p)]).filter(Boolean))].sort();
   typePairs = buildOptimizedTypePairs();
 
@@ -1607,7 +1617,7 @@ function renderZoneInspect(){
     return;
   }
 
-  const list = allPokemon.filter(p => getZones(p).includes(zone));
+  const list = allPokemon.filter(p => getZones(p).some(z => normalizeName(z) === normalizeName(zone)));
 
   if(list.length === 0){
     container.innerHTML = "Aucun Pokémon dans cette zone.";
