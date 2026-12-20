@@ -96,7 +96,7 @@ body.screenshot-mode .themis-bingo-tooltip{display:none!important}
   <section class="themis-bingo-panel themis-bingo-settings">
     <div>
       <div class="themis-bingo-settings-title"><div class="themis-bingo-settings-icon">✦</div><h2>Génération de la grille</h2></div>
-      <p>25 missions par grille : 7 captures maximum, 2 variantes maximum par modèle de mission, 1 mission Combat maximum et 1 mission RP hors capture liée à un groupe maximum. Cliquez sur une case pour consulter les niveaux. Une seule version peut être validée, sans amélioration ultérieure.</p>
+      <p>25 missions par grille : 7 captures maximum, 2 variantes maximum par modèle de mission et 1 mission RP hors capture liée à un groupe maximum. Cliquez sur une case pour consulter les niveaux. Une seule version peut être validée, sans amélioration ultérieure.</p>
     </div>
     <div class="themis-bingo-zone-wrap"><label for="zonesList">Zones de capture</label><textarea id="zonesList">Palestre Ancienne
 Ruines envahies
@@ -217,8 +217,6 @@ Centre de Recyclage</textarea></div>
       mission('Pokémon',"Augmenter 1 Pokémon de son équipe d’un rang.","Augmenter 2 Pokémon de son équipe d’un rang chacun.","Augmenter 3 Pokémon de son équipe d’un rang chacun."),
       mission('Pokémon','Faire éclore 1 Œuf Pokémon.','Faire éclore 2 Œufs Pokémon.','Faire éclore 4 Œufs Pokémon.'),
       mission('Pokémon',"Apprendre 1 nouvelle capacité hors-niveau à un Pokémon de son équipe.","Apprendre 2 nouvelles capacités hors-niveau à des Pokémon de son équipe.","Apprendre 4 nouvelles capacités hors-niveau à des Pokémon de son équipe."),
-      mission('Combat',"Remporter un combat Pokémon à 1 Pokémon chacun contre un membre d'une autre écurie.","Remporter un combat Pokémon à 2 Pokémon chacun contre un membre d'une autre écurie.","Remporter un combat Pokémon à 3 Pokémon chacun contre un membre d'une autre écurie."),
-      mission('Combat',"Perdre un combat Pokémon à 1 Pokémon chacun contre un membre d'une autre écurie.","Perdre un combat Pokémon à 2 Pokémon chacun contre un membre d'une autre écurie.","Perdre un combat Pokémon à 3 Pokémon chacun contre un membre d'une autre écurie."),
       mission('Défi',"Capturer un Pokémon dont le nom de l'espèce commence par la même lettre que le prénom du personnage qui le capture.","Capturer un Pokémon dont le nom de l'espèce commence par la même lettre que le nom de famille du personnage qui le capture.","Réussir les deux objectifs : capturer un Pokémon dont l'espèce commence par la même lettre que le prénom du personnage ET un Pokémon dont l'espèce commence par la même lettre que son nom de famille."),
       mission('Défi',"Capturer 1 Pokémon originaire d'Eleftheria.","Capturer 3 Pokémon originaires d'Eleftheria.","Capturer 5 Pokémon originaires d'Eleftheria.")
     ];
@@ -260,7 +258,6 @@ Centre de Recyclage</textarea></div>
   // à un même modèle même lorsque leur paramètre change.
   function missionFamily(m) {
     const t = String(m.text || '');
-    if (m.tag === 'Combat') return 'combat';
     if (/^Capturer 1 Pokémon de type /i.test(t)) return 'capture:type';
     if (/^Capturer 1 Pokémon de rareté /i.test(t)) return 'capture:rarete';
     if (/^Capturer 1 Pokémon avec une /i.test(t)) return 'capture:ball';
@@ -279,15 +276,15 @@ Centre de Recyclage</textarea></div>
     const texts = new Set();
     const rpGroups = new Set();
     for (const m of missions) {
+      if (m.tag === 'Combat') return 'Les missions Combat ont été retirées du générateur.';
       if (m.text === "Affronter un Champion d'Arène.") return "Cette mission a été retirée du générateur.";
       if (m.text === "Commencer un RP dans une zone de capture où aucun membre de l'écurie n'a RP durant la saison précédente.") return 'Cette ancienne mission Exploration a été retirée du générateur.';
       if (texts.has(m.text)) return 'La grille contient deux missions identiques.';
       texts.add(m.text);
       if (m.tag === 'Capture' && ++captures > 7) return 'Maximum 7 missions Capture par grille.';
       const family = missionFamily(m);
-      const limit = (family === 'rp:groupe' || family === 'combat') ? 1 : 2;
+      const limit = family === 'rp:groupe' ? 1 : 2;
       families.set(family, (families.get(family) || 0) + 1);
-      if (families.get(family) > limit && family === 'combat') return 'Une seule mission Combat par grille.';
       if (families.get(family) > limit) return family === 'rp:groupe' ? 'Une seule mission RP hors capture avec un groupe par grille.' : 'Maximum 2 variantes du même modèle de mission.';
       if (family === 'rp:groupe') {
         const group = m.text.match(/groupe (Civils|Dresseurs|Odyssey)/i)?.[1]?.toLowerCase();
@@ -305,7 +302,7 @@ Centre de Recyclage</textarea></div>
     for (const m of shuffle(pool)) {
       if (chosen.length >= 25) break;
       const family = missionFamily(m);
-      const limit = (family === 'rp:groupe' || family === 'combat') ? 1 : 2;
+      const limit = family === 'rp:groupe' ? 1 : 2;
       if ((families.get(family) || 0) >= limit) continue;
       if (m.tag === 'Capture' && captures >= 7) continue;
       chosen.push(m);
