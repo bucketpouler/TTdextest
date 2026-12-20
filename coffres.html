@@ -703,6 +703,57 @@ button, input { font: inherit; }
 .themis-batch-row span{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .themis-batch-row button{margin-top:8px;padding:6px 9px;border:1px solid var(--bord-surface);border-radius:6px;background:var(--bg-fond);color:var(--txt-noir-neutre);cursor:pointer;font-size:11px}
 @media(max-width:700px){.themis-batch-row,.themis-batch-row.is-single{grid-template-columns:1fr}}
+/* Mode stream : une scène de révélation isolée du panneau staff */
+.themis-stream[hidden],.themis-stream-summary[hidden],.themis-stream-cards[hidden],.themis-stream-chest[hidden],#streamReplay[hidden]{display:none!important}
+body.themis-stream-on{overflow:hidden}
+.themis-stream{--stream-accent:#D3A63C;position:fixed;inset:0;z-index:99999;overflow:auto;display:flex;flex-direction:column;min-height:0;color:#f0f3f4;background:radial-gradient(ellipse at 50% 30%,#223d49 0%,#151f25 47%,#10171c 100%);font-family:Inter,Arial,sans-serif}
+.themis-stream::before{content:"";position:fixed;inset:0;pointer-events:none;background-image:linear-gradient(rgba(114,169,192,.045) 1px,transparent 1px),linear-gradient(90deg,rgba(114,169,192,.045) 1px,transparent 1px);background-size:50px 50px}
+.themis-stream-top,.themis-stream-bottom{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:22px clamp(18px,4vw,70px);flex-wrap:wrap}
+.themis-stream-brand{display:flex;align-items:center;gap:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;font-size:12px;color:#b9d4df}
+.themis-stream-brand::before{content:"";height:30px;width:4px;border-radius:4px;background:var(--stream-accent)}
+.themis-stream-controls{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.themis-stream button,.themis-stream select{color:#eaf3f6;border:1px solid #536a75;background:#23343d;padding:10px 15px;border-radius:7px;cursor:pointer;font:700 12px Inter,Arial,sans-serif;min-height:42px}
+.themis-stream button:hover:not(:disabled){background:#344a55}
+.themis-stream button:disabled{opacity:.42;cursor:default}
+.themis-stream button.themis-stream-next{font-size:15px;min-height:48px;padding:13px 24px;color:#10171c;background:var(--stream-accent);border-color:var(--stream-accent)}
+.themis-stream-progress{position:relative;margin:0 clamp(18px,4vw,70px);height:5px;border-radius:8px;background:#34464f;overflow:hidden}
+.themis-stream-progress span{display:block;width:0;height:100%;background:var(--stream-accent);transition:width .5s ease}
+.themis-stream-stage{position:relative;width:min(1440px,100%);margin:auto;flex:1;display:flex;flex-direction:column;justify-content:center;text-align:center;padding:clamp(16px,3vh,38px) clamp(18px,4vw,68px)}
+.themis-stream-eyebrow{font-size:clamp(10px,1.3vw,16px);font-weight:800;letter-spacing:.19em;text-transform:uppercase;color:var(--stream-accent);margin:0 0 8px;overflow-wrap:anywhere}
+.themis-stream-name{margin:0;font:400 clamp(38px,5.7vw,92px)/1 Coolvetica,Inter,Arial,sans-serif;overflow-wrap:anywhere}
+.themis-stream-count{color:#9db7c2;font-size:14px;font-weight:700;margin:10px 0 0}
+.themis-stream-chest{position:relative;width:clamp(116px,14vw,194px);height:clamp(100px,17vh,158px);margin:22px auto 18px;isolation:isolate;perspective:500px;flex:none}
+.themis-stream-chest::before{content:"";position:absolute;inset:-25%;background:radial-gradient(ellipse,color-mix(in srgb,var(--stream-accent) 48%,transparent),transparent 67%);opacity:.25;transition:opacity .5s;z-index:-1}
+.themis-stream-chest-base{position:absolute;left:4%;right:4%;bottom:4%;height:55%;border:3px solid var(--stream-accent);background:repeating-linear-gradient(0deg,#593724 0 22px,#745039 23px 25px);border-radius:8px 8px 17px 17px;box-shadow:inset 0 -12px 0 #0003,0 13px 25px #0008}
+.themis-stream-chest-base::before,.themis-stream-chest-base::after{content:"";position:absolute;top:0;bottom:0;width:12%;background:var(--stream-accent);opacity:.88}
+.themis-stream-chest-base::before{left:10%}.themis-stream-chest-base::after{right:10%}
+.themis-stream-chest-lid{position:absolute;left:0;right:0;bottom:56%;height:42%;border:3px solid var(--stream-accent);border-radius:32px 32px 7px 7px;background:linear-gradient(180deg,#9a7250,#61402b);box-shadow:inset 0 -9px 0 #0003;transform-origin:50% 100%;transition:transform .65s cubic-bezier(.17,.8,.25,1.2);z-index:2}
+.themis-stream-chest-lock{position:absolute;left:50%;bottom:42%;transform:translateX(-50%);background:var(--stream-accent);border:2px solid #FFF5;border-radius:5px;width:24%;height:23%;z-index:3;display:grid;place-items:center;color:#25221e;font-size:17px}
+.themis-stream-chest.is-opening{animation:themisChestShake .42s ease-in-out 2}
+.themis-stream-chest.is-open .themis-stream-chest-lid{transform:rotateX(-72deg) translateY(-12px)}
+.themis-stream-chest.is-open::before{opacity:1;animation:themisGlow 1.8s ease-out}
+.themis-stream-chest.is-open .themis-stream-chest-lock{opacity:0}
+@keyframes themisChestShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
+@keyframes themisGlow{0%{transform:scale(.8);opacity:0}40%{transform:scale(1.7);opacity:1}100%{transform:scale(1);opacity:.7}}
+.themis-stream-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.5vw,24px);width:100%;margin:0 auto}
+.themis-stream-cards.is-single{grid-template-columns:minmax(0,1fr);max-width:620px}
+.themis-stream-card{min-height:clamp(150px,23vh,245px);padding:clamp(14px,2vw,28px);border:1px solid #49606a;border-radius:16px;background:linear-gradient(160deg,#2c414b,#202d36);box-shadow:0 14px 45px #090e124d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;overflow:hidden;position:relative}
+.themis-stream-card-label{font-size:clamp(10px,1.15vw,15px);font-weight:800;letter-spacing:.10em;text-transform:uppercase;color:#b9d4df}
+.themis-stream-card-icon{font-size:clamp(24px,3vw,46px);filter:saturate(.6);opacity:.7}
+.themis-stream-card-value{font-size:clamp(17px,2vw,32px);font-weight:800;line-height:1.22;overflow-wrap:anywhere}
+.themis-stream-card.is-waiting .themis-stream-card-value{color:#829ba7}
+.themis-stream-card.is-rolling{border-color:var(--stream-accent);box-shadow:0 0 24px color-mix(in srgb,var(--stream-accent) 24%,transparent)}
+.themis-stream-card.is-rolling .themis-stream-card-value{color:#b9d4df;animation:pulseText .16s linear infinite alternate}
+.themis-stream-card.is-revealed{background:linear-gradient(160deg,#344957,#263640);border-color:var(--stream-accent);animation:themisReveal .52s cubic-bezier(.15,.9,.25,1.2)}
+.themis-stream-card.is-revealed .themis-stream-card-icon{filter:none;opacity:1}
+@keyframes themisReveal{0%{transform:scale(.94);opacity:.5}60%{transform:scale(1.025)}100%{transform:scale(1);opacity:1}}
+.themis-stream-bottom{margin-top:auto;color:#9db7c2;font-size:13px;background:#10171c66}
+.themis-stream-bottom label{display:flex;align-items:center;gap:7px}
+.themis-stream-summary{text-align:left;display:grid;gap:10px;max-width:1080px;width:100%;margin:22px auto 0}
+.themis-stream-summary-row{padding:14px 18px;border:1px solid #49606a;background:#22333d;border-radius:9px;display:grid;grid-template-columns:minmax(130px,1fr) minmax(0,3fr);gap:14px;align-items:center;font-size:clamp(13px,1.4vw,19px);overflow-wrap:anywhere}
+.themis-stream-summary-row span{color:#c3d6df}
+@media(max-width:680px){.themis-stream-cards{grid-template-columns:1fr}.themis-stream-card{min-height:108px;gap:5px}.themis-stream-card-icon{font-size:25px}.themis-stream-top,.themis-stream-bottom{padding:14px 18px}.themis-stream-chest{margin:14px auto}.themis-stream-summary-row{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.themis-stream *{animation:none!important;transition:none!important}}
 </style>
 </head>
 
@@ -803,6 +854,7 @@ button, input { font: inherit; }
         <textarea id="batchMembers" class="themis-batch-input" placeholder="Nom du personnage 1&#10;Nom du personnage 2&#10;Nom du personnage 3"></textarea>
         <p id="batchStatus" class="themis-batch-note" role="status" aria-live="polite">0 membre</p>
         <button id="openBatch" class="themis-open-btn" type="button" disabled>Ouvrir les coffres des membres</button>
+        <button id="streamStart" class="themis-copy-btn" type="button" disabled>🎬 Lancer en mode stream</button>
       </div>
     </aside>
 
@@ -853,6 +905,7 @@ button, input { font: inherit; }
         <p class="themis-section-desc" id="batchSummary"></p>
         <div id="batchRows"></div>
         <button class="themis-copy-btn" id="copyBatch" type="button">Copier tous les résultats</button>
+        <button class="themis-copy-btn" id="streamReplay" type="button">Revoir les ouvertures en mode stream</button>
       </div>
 
       <div class="themis-panel themis-forum-copy" id="forumCopyPanel" hidden>
@@ -900,6 +953,32 @@ button, input { font: inherit; }
     </section>
   </div>
 </main>
+<section id="streamScreen" class="themis-stream" role="dialog" aria-modal="true" aria-label="Ouverture des coffres en mode stream" hidden>
+  <div class="themis-stream-top">
+    <div class="themis-stream-brand">Themis Trials • Ouverture des coffres</div>
+    <div class="themis-stream-controls">
+      <button type="button" id="streamFull">Plein écran</button>
+      <button type="button" id="streamClose">Quitter le mode stream</button>
+    </div>
+  </div>
+  <div class="themis-stream-progress" aria-hidden="true"><span id="streamProgress"></span></div>
+  <div class="themis-stream-stage">
+    <p class="themis-stream-eyebrow" id="streamStable"></p>
+    <h1 class="themis-stream-name" id="streamName"></h1>
+    <p class="themis-stream-count" id="streamCount"></p>
+    <div class="themis-stream-chest" id="streamChest" aria-hidden="true"><div class="themis-stream-chest-base"></div><div class="themis-stream-chest-lid"></div><div class="themis-stream-chest-lock">◆</div></div>
+    <div class="themis-stream-cards" id="streamCards"></div>
+    <div class="themis-stream-summary" id="streamSummary" hidden></div>
+  </div>
+  <div class="themis-stream-bottom">
+    <div id="streamHint" role="status" aria-live="polite"></div>
+    <div class="themis-stream-controls">
+      <label>Vitesse <select id="streamSpeed"><option value="0.65">Rapide</option><option value="1" selected>Normale</option><option value="1.5">Lente</option></select></label>
+      <label><input id="streamAuto" type="checkbox"> Passer automatiquement</label>
+      <button type="button" class="themis-stream-next" id="streamNext">Ouvrir le coffre</button>
+    </div>
+  </div>
+</section>
 
 <script>
 (function () {
@@ -1111,6 +1190,8 @@ button, input { font: inherit; }
     openChestBtn.disabled = busy;
     choiceButtons.forEach(btn=>btn.disabled=busy);
     openBatchBtn.disabled = busy || selectedChest==='equipe' || !count;
+    document.getElementById('streamStart').disabled=openBatchBtn.disabled;
+    document.getElementById('streamReplay').disabled=busy||!batchResults.length;
     batchStatus.textContent = selectedChest==='equipe' ? "Le Coffre d'Équipe reste un tirage commun unique à partager." : count+' membre'+(count!==1?'s':'')+' • '+count+' coffre'+(count!==1?'s':'');
   }
   batchMembers.addEventListener('input',updateOpenControls);
@@ -1186,6 +1267,7 @@ button, input { font: inherit; }
       owner[key]=f.original+(f.values.length?' → '+f.values.join(' · '):'')+(batchResults.length&&f.pending?' ('+f.pending+' tirage(s) en attente)':'');
     }
     if(batchResults.length)renderBatch();
+    refreshStreamRevealed();
     if(lastResult)renderForumResult(lastResult);
     renderHistory();
   }
@@ -1591,6 +1673,140 @@ button, input { font: inherit; }
     renderHistory();
   });
 
+
+  // Le mode stream ne tire aucune récompense supplémentaire :
+  // il met en scène les résultats déjà enregistrés dans batchResults.
+  const streamEl=id=>document.getElementById(id);
+  const streamScreen=streamEl('streamScreen'),streamNext=streamEl('streamNext');
+  let streamIndex=0,streamPhase='idle',streamToken=0,streamAutoTimer=null,streamPreviousFocus=null;
+  const streamDefinitions={resources:['Ressources','🎒'],special:['Récompense spéciale','💎'],chance:['Chance','✨'],welcome:['Récompense','🎁']};
+  function streamKeys(r){return r.chestKey==='bienvenue'?['welcome']:['resources','special','chance']}
+  function streamWait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
+  function streamDelay(ms){return ms*(Number(streamEl('streamSpeed').value)||1)}
+  function streamActive(token){return !streamScreen.hidden&&token===streamToken}
+  function stopStreamTimer(){if(streamAutoTimer!==null){clearTimeout(streamAutoTimer);streamAutoTimer=null}}
+  function streamShow(index){
+    stopStreamTimer();streamIndex=index;streamPhase='ready';
+    const result=batchResults[index];if(!result)return;
+    const chest=CHESTS[result.chestKey];
+    streamScreen.style.setProperty('--stream-accent',chest.color);
+    streamEl('streamStable').textContent=(result.stable?result.stable+' • ':'')+result.chestName;
+    streamEl('streamName').textContent=result.player;
+    streamEl('streamCount').textContent='Coffre '+(index+1)+' sur '+batchResults.length;
+    streamEl('streamProgress').style.width=(index/batchResults.length*100)+'%';
+    streamEl('streamChest').hidden=false;streamEl('streamChest').classList.remove('is-opening','is-open');
+    streamEl('streamCards').hidden=false;streamEl('streamSummary').hidden=true;
+    const cards=streamEl('streamCards');cards.replaceChildren();cards.classList.toggle('is-single',streamKeys(result).length===1);
+    streamKeys(result).forEach(key=>{
+      const card=document.createElement('article');card.className='themis-stream-card is-waiting';card.dataset.rewardKey=key;
+      const label=document.createElement('div');label.className='themis-stream-card-label';label.textContent=streamDefinitions[key][0];
+      const icon=document.createElement('div');icon.className='themis-stream-card-icon';icon.textContent=streamDefinitions[key][1];
+      const value=document.createElement('div');value.className='themis-stream-card-value';value.textContent='?';
+      card.append(label,icon,value);cards.append(card);
+    });
+    streamNext.disabled=false;streamNext.textContent='Ouvrir le coffre';
+    streamEl('streamHint').textContent='Prêt pour la révélation';
+    if(streamEl('streamAuto').checked)scheduleStreamNext(650);
+  }
+  async function streamReveal(){
+    if(streamPhase!=='ready'||streamScreen.hidden)return;
+    stopStreamTimer();streamPhase='revealing';streamNext.disabled=true;streamNext.textContent='Ouverture…';
+    const token=++streamToken,result=batchResults[streamIndex],chest=CHESTS[result.chestKey],box=streamEl('streamChest');
+    streamEl('streamHint').textContent='Ouverture du coffre…';box.classList.add('is-opening');
+    await streamWait(streamDelay(720));if(!streamActive(token))return;
+    box.classList.remove('is-opening');box.classList.add('is-open');
+    await streamWait(streamDelay(370));if(!streamActive(token))return;
+    for(const card of streamEl('streamCards').children){
+      const key=card.dataset.rewardKey,value=card.querySelector('.themis-stream-card-value');
+      card.classList.remove('is-waiting');card.classList.add('is-rolling');
+      streamEl('streamHint').textContent='Tirage : '+streamDefinitions[key][0];
+      const duration=streamDelay(1450),start=performance.now();
+      while(streamActive(token)&&performance.now()-start<duration){
+        // Défilement uniquement visuel : aucun impact sur le résultat enregistré.
+        const pool=chest[key];value.textContent=pool[Math.floor(Math.random()*pool.length)].reward;
+        await streamWait(105);
+      }
+      if(!streamActive(token))return;
+      value.textContent=result[key];card.classList.remove('is-rolling');card.classList.add('is-revealed');
+      await streamWait(streamDelay(480));if(!streamActive(token))return;
+    }
+    streamPhase='revealed';streamNext.disabled=false;
+    streamEl('streamProgress').style.width=((streamIndex+1)/batchResults.length*100)+'%';
+    streamNext.textContent=streamIndex+1===batchResults.length?'Voir le récapitulatif':'Membre suivant →';
+    streamEl('streamHint').textContent='Récompenses de '+result.player+' révélées';
+    if(streamEl('streamAuto').checked)scheduleStreamNext(2400);
+  }
+  function scheduleStreamNext(ms){
+    stopStreamTimer();const token=streamToken;
+    streamAutoTimer=setTimeout(()=>{if(streamActive(token)&&streamEl('streamAuto').checked)advanceStream()},streamDelay(ms));
+  }
+  function refreshStreamRevealed(){
+    if(streamScreen.hidden)return;
+    if(streamPhase==='summary'){renderStreamSummary();return;}
+    const r=batchResults[streamIndex];if(!r)return;
+    for(const card of streamEl('streamCards').children){
+      if(card.classList.contains('is-revealed'))card.querySelector('.themis-stream-card-value').textContent=r[card.dataset.rewardKey];
+    }
+  }
+  function renderStreamSummary(){
+    const el=streamEl('streamSummary');el.replaceChildren();
+    for(const r of batchResults){
+      const row=document.createElement('div');row.className='themis-stream-summary-row';
+      const name=document.createElement('strong');name.textContent=r.player;
+      const rewards=document.createElement('span');rewards.textContent=streamKeys(r).map(k=>r[k]).join(' • ');
+      row.append(name,rewards);el.append(row);
+    }
+  }
+  function streamFinish(){
+    stopStreamTimer();streamPhase='summary';streamEl('streamName').textContent='Tous les coffres sont ouverts !';
+    streamEl('streamCount').textContent=batchResults.length+' membres récompensés';
+    streamEl('streamChest').hidden=true;streamEl('streamCards').replaceChildren();streamEl('streamCards').hidden=true;
+    streamEl('streamProgress').style.width='100%';
+    renderStreamSummary();streamEl('streamSummary').hidden=false;
+    streamNext.disabled=false;streamNext.textContent='Retour au staff';streamEl('streamHint').textContent='Le code de toutes les récompenses est prêt dans le panneau staff.';
+  }
+  function advanceStream(){
+    if(streamScreen.hidden)return;stopStreamTimer();
+    if(streamPhase==='ready')streamReveal();
+    else if(streamPhase==='revealed'){if(streamIndex+1<batchResults.length){streamShow(streamIndex+1);streamReveal()}else streamFinish()}
+    else if(streamPhase==='summary')closeStream();
+  }
+  function launchStream(){
+    if(!batchResults.length||opening||drawBusy)return;
+    stopStreamTimer();++streamToken;streamPreviousFocus=document.activeElement;
+    streamScreen.hidden=false;document.body.classList.add('themis-stream-on');
+    document.querySelector('main').inert=true;
+    streamShow(0);streamNext.focus();
+  }
+  function closeStream(){
+    stopStreamTimer();++streamToken;streamPhase='idle';streamScreen.hidden=true;
+    document.body.classList.remove('themis-stream-on');document.querySelector('main').inert=false;
+    if(document.fullscreenElement===streamScreen)document.exitFullscreen().catch(()=>{});
+    if(streamPreviousFocus?.isConnected)streamPreviousFocus.focus();
+  }
+  streamEl('streamStart').addEventListener('click',()=>{
+    if(opening||drawBusy||selectedChest==='equipe'||!memberNames().length)return;
+    openBatch();launchStream();
+  });
+  streamEl('streamReplay').addEventListener('click',launchStream);
+  streamNext.addEventListener('click',advanceStream);
+  streamEl('streamClose').addEventListener('click',closeStream);
+  streamEl('streamFull').addEventListener('click',async()=>{
+    try{
+      if(document.fullscreenElement===streamScreen)await document.exitFullscreen();
+      else if(streamScreen.requestFullscreen)await streamScreen.requestFullscreen();
+    }catch{streamEl('streamHint').textContent='Le navigateur ne permet pas le plein écran ici ; le mode stream reste disponible.'}
+  });
+  document.addEventListener('fullscreenchange',()=>streamEl('streamFull').textContent=document.fullscreenElement===streamScreen?'Réduire':'Plein écran');
+  streamEl('streamAuto').addEventListener('change',()=>{
+    stopStreamTimer();
+    if(streamEl('streamAuto').checked&&(streamPhase==='ready'||streamPhase==='revealed'))scheduleStreamNext(streamPhase==='ready'?650:2400);
+  });
+  document.addEventListener('keydown',event=>{
+    if(streamScreen.hidden)return;
+    if(event.key==='Escape'&&!document.fullscreenElement){event.preventDefault();closeStream()}
+    else if((event.key==='ArrowRight'||event.code==='Space')&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement?.tagName)&&!streamNext.disabled){event.preventDefault();advanceStream()}
+  });
 
   setChest("or");
 })();
