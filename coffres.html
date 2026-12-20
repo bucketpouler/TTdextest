@@ -687,6 +687,22 @@ button, input { font: inherit; }
 
 /* Roulette des récompenses Pokémon */
 .themis-draw-panel{margin-top:16px;padding:24px}.themis-draw-panel[hidden]{display:none!important}.themis-draw-layout{display:grid;grid-template-columns:minmax(190px,.7fr) minmax(0,1.3fr);gap:16px}.themis-draw-queue{display:grid;gap:8px;align-content:start}.themis-draw-item{width:100%;padding:12px;text-align:left;border:1px solid var(--bord-surface);border-radius:8px;background:var(--bg-neutre);color:var(--txt-noir-neutre);cursor:pointer}.themis-draw-item.is-active{border-color:var(--bord-bleu-second);box-shadow:inset 0 0 0 1px var(--bord-bleu-second)}.themis-draw-item strong,.themis-draw-item small{display:block}.themis-draw-item small{margin-top:5px;color:var(--txt-orange);font-size:11px}.themis-draw-stage{padding:24px;border:1px solid var(--bord-surface);border-radius:10px;background:var(--bg-neutre);text-align:center}.themis-draw-name{font:400 26px Coolvetica,Arial,sans-serif;color:var(--txt-noir)}.themis-draw-wheel{position:relative;min-height:115px;margin:20px 0;padding:25px 14px;display:grid;place-items:center;border:1px solid var(--bord-surface);border-radius:10px;background:var(--bg-fond);overflow:hidden;font-size:21px;font-weight:800;color:var(--txt-noir-neutre)}.themis-draw-wheel:after{content:'';position:absolute;inset:29px 7px;border:2px solid var(--bord-orange);border-radius:8px;pointer-events:none}.themis-draw-wheel.is-spinning span{animation:pulseText .13s infinite alternate}.themis-draw-actions{display:flex;gap:9px}.themis-draw-actions button{flex:1;min-height:43px;border:0;border-radius:8px;background:var(--bg-orange-second);color:white;font-weight:800;cursor:pointer}.themis-draw-actions button.secondary{background:var(--bg-bleu-second)}.themis-draw-actions button:disabled{opacity:.45;cursor:default}.themis-draw-manual{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0}.themis-draw-manual button{padding:9px 12px;border:1px solid var(--bord-surface);border-radius:8px;background:var(--bg-neutre);color:var(--txt-noir-neutre);cursor:pointer;font-weight:700}.themis-draw-status{font-size:11px;color:var(--txt-neutre);line-height:1.5;margin:8px 0 14px}@media(max-width:700px){.themis-draw-layout{grid-template-columns:1fr}.themis-draw-actions{flex-direction:column}}
+/* Tirage groupé */
+.themis-batch-input{width:100%;min-height:110px;resize:vertical;border:1px solid var(--bord-surface);border-radius:8px;background:var(--bg-neutre);color:var(--txt-noir-neutre);padding:12px;font:inherit;line-height:1.5}
+.themis-batch-box{margin-top:20px;padding-top:18px;border-top:1px solid var(--bord-surface)}
+.themis-batch-box .themis-section-title{font-size:23px}
+.themis-batch-box .themis-section-desc{margin-bottom:10px}
+.themis-batch-note{font-size:11px;line-height:1.5;margin:8px 0;color:var(--txt-noir-neutre)}
+.themis-batch-box button:disabled,.themis-open-btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+.themis-batch-results{margin-top:16px}
+.themis-batch-results[hidden],.themis-result-grid[hidden]{display:none!important}
+.themis-batch-row{display:grid;grid-template-columns:minmax(120px,1fr) repeat(3,minmax(0,1.3fr));gap:10px;padding:13px;border:1px solid var(--bord-surface);border-radius:9px;background:var(--bg-neutre);align-items:start;margin-bottom:8px}
+.themis-batch-row.is-single{grid-template-columns:minmax(120px,1fr) minmax(0,3fr)}
+.themis-batch-row b{display:block;font-size:13px;overflow-wrap:anywhere}
+.themis-batch-row small{display:block;color:var(--txt-neutre);font-size:10px;text-transform:uppercase;margin-bottom:5px;font-weight:800}
+.themis-batch-row span{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
+.themis-batch-row button{margin-top:8px;padding:6px 9px;border:1px solid var(--bord-surface);border-radius:6px;background:var(--bg-fond);color:var(--txt-noir-neutre);cursor:pointer;font-size:11px}
+@media(max-width:700px){.themis-batch-row,.themis-batch-row.is-single{grid-template-columns:1fr}}
 </style>
 </head>
 
@@ -780,6 +796,14 @@ button, input { font: inherit; }
 
       <button id="openChest" class="themis-open-btn" type="button">Ouvrir le coffre</button>
       <button id="copyResult" class="themis-copy-btn" type="button" disabled>Copier le résultat</button>
+      <div class="themis-batch-box">
+        <h2 class="themis-section-title">Tirage groupé</h2>
+        <p class="themis-section-desc">Renseigne l'écurie ci-dessus, puis colle les noms des membres, un par ligne. Le coffre sélectionné sera ouvert une fois par membre.</p>
+        <label for="batchMembers" class="themis-section-desc">Membres de l'écurie</label>
+        <textarea id="batchMembers" class="themis-batch-input" placeholder="Nom du personnage 1&#10;Nom du personnage 2&#10;Nom du personnage 3"></textarea>
+        <p id="batchStatus" class="themis-batch-note" role="status" aria-live="polite">0 membre</p>
+        <button id="openBatch" class="themis-open-btn" type="button" disabled>Ouvrir les coffres des membres</button>
+      </div>
     </aside>
 
     <section class="themis-chest-main">
@@ -824,6 +848,13 @@ button, input { font: inherit; }
         </div>
       </div>
 
+      <div class="themis-panel themis-current-chest themis-batch-results" id="batchResults" hidden>
+        <h2 class="themis-section-title" id="batchTitle">Récompenses de l'écurie</h2>
+        <p class="themis-section-desc" id="batchSummary"></p>
+        <div id="batchRows"></div>
+        <button class="themis-copy-btn" id="copyBatch" type="button">Copier tous les résultats</button>
+      </div>
+
       <div class="themis-panel themis-forum-copy" id="forumCopyPanel" hidden>
         <div class="themis-forum-copy-head">
           <div>
@@ -845,7 +876,7 @@ button, input { font: inherit; }
         <div class="themis-draw-manual"><button type="button" id="drawAddEgg">+ Tirer un œuf</button><button type="button" id="drawAddPokemon">+ Tirer un Pokémon</button><button type="button" id="drawAddRare">+ Tirer un Pokémon rare</button><button type="button" id="drawAddFossil">+ Tirer un fossile</button><button type="button" id="drawAddEvolution">+ Tirer un objet évolutif</button><button type="button" id="drawAddCT">+ Tirer une CT</button></div>
         <div class="themis-draw-status" id="drawStatus">Chargement du Pokédex…</div>
         <div class="themis-draw-layout"><div class="themis-draw-queue" id="drawQueue"><div class="themis-history-empty">Aucun tirage en attente.</div></div>
-          <div class="themis-draw-stage"><div class="themis-draw-name" id="drawName">Choisis un tirage</div><div class="themis-draw-wheel" id="drawWheel"><span id="drawWheelText">🥚 Prêt pour le tirage</span></div><div class="themis-draw-actions"><button type="button" id="drawSpin" disabled>Lancer la roulette</button><button type="button" class="secondary" id="drawCopy" disabled>Copier le résultat</button></div></div>
+          <div class="themis-draw-stage"><div class="themis-draw-name" id="drawName">Choisis un tirage</div><div class="themis-draw-wheel" id="drawWheel"><span id="drawWheelText">🥚 Prêt pour le tirage</span></div><div class="themis-draw-actions"><button type="button" id="drawSpin" disabled>Lancer la roulette</button><button type="button" class="secondary" id="drawCopy" disabled>Copier le résultat</button><button type="button" class="secondary" id="drawAll" disabled>Terminer les tirages en attente</button></div></div>
         </div>
       </div>
 
@@ -1060,6 +1091,30 @@ button, input { font: inherit; }
 
   let selectedChest = "or";
   let lastResult = null;
+  let batchResults = [];
+  let opening = false;
+  const batchMembers = document.getElementById("batchMembers");
+  const openBatchBtn = document.getElementById("openBatch");
+  const batchStatus = document.getElementById("batchStatus");
+  const batchPanel = document.getElementById("batchResults");
+  function memberNames() {
+    const seen = new Set();
+    return batchMembers.value.split(/\r?\n/).map(x=>x.trim()).filter(name=>{
+      const key=name.toLocaleLowerCase('fr');
+      if(!name||seen.has(key))return false;
+      seen.add(key);return true;
+    });
+  }
+  function updateOpenControls() {
+    const busy = opening || drawBusy;
+    const count = memberNames().length;
+    openChestBtn.disabled = busy;
+    choiceButtons.forEach(btn=>btn.disabled=busy);
+    openBatchBtn.disabled = busy || selectedChest==='equipe' || !count;
+    batchStatus.textContent = selectedChest==='equipe' ? "Le Coffre d'Équipe reste un tirage commun unique à partager." : count+' membre'+(count!==1?'s':'')+' • '+count+' coffre'+(count!==1?'s':'');
+  }
+  batchMembers.addEventListener('input',updateOpenControls);
+
   const history = [];
 
   const choiceButtons = document.querySelectorAll(".themis-chest-choice");
@@ -1094,14 +1149,12 @@ button, input { font: inherit; }
   const drawNorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   function drawCsv(src){let rows=[],row=[],cell='',quoted=false;for(let i=0;i<src.length;i++){const c=src[i],next=src[i+1];if(c==='"'&&quoted&&next==='"'){cell+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&next==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
   function drawField(o,aliases){const keys=Object.keys(o);for(const a of aliases){const k=keys.find(k=>drawNorm(k)===drawNorm(a));if(k)return String(o[k]||'').trim()}return ''}
-  async function drawLoadDex(){try{const res=await fetch(DRAW_DEX_URL);if(!res.ok)throw Error('HTTP '+res.status);const rows=drawCsv(await res.text()),headers=rows.shift();drawDex=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h.trim(),(row[i]||'').trim()])));drawEl('drawStatus').textContent='✓ Pokédex chargé : '+drawDex.length+' entrées.'}catch(e){drawEl('drawStatus').textContent='Impossible de charger le Pokédex : '+e.message+' — Vérifie le partage du Google Sheet.'}}
+  async function drawLoadDex(){try{const res=await fetch(DRAW_DEX_URL);if(!res.ok)throw Error('HTTP '+res.status);const rows=drawCsv(await res.text()),headers=rows.shift();drawDex=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h.trim(),(row[i]||'').trim()])));drawEl('drawStatus').textContent='✓ Pokédex chargé : '+drawDex.length+' entrées.';if(batchResults.length&&!drawBusy&&drawTasks.some(t=>!t.result))resolvePending()}catch(e){drawEl('drawStatus').textContent='Impossible de charger le Pokédex : '+e.message+' — Vérifie le partage du Google Sheet.'}}
   function drawCandidates(kind){if(kind==='fossil')return FOSSILES.slice();if(kind==='evolution')return EVOLUTION_ITEMS.slice();if(kind==='ct')return CT_GEN9.map((nom,i)=>'CT '+String(i+1).padStart(3,'0')+' — '+nom);return drawDex.filter(p=>{const name=drawField(p,['nom','name','pokemon','pokémon']);const rarity=drawNorm(drawField(p,['rare','rareté','rarete','rarity']));const zone=drawField(p,['zone','zones','zone de capture']);if(!name||!zone)return false;return kind!=='rare'||rarity==='rare'}).map(p=>drawField(p,['nom','name','pokemon','pokémon']))}
-  function drawAdd(kind,source=null){drawTasks.push({kind,source,result:'',token:drawToken});if(drawSelected<0)drawSelected=0;drawRender()}
-  function drawRender(){const q=drawEl('drawQueue');q.innerHTML='';if(!drawTasks.length){q.innerHTML='<div class="themis-history-empty">Aucun tirage en attente. Ouvre un coffre ou ajoute un tirage.</div>'}drawTasks.forEach((task,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='themis-draw-item'+(i===drawSelected?' is-active':'');const title=document.createElement('strong');title.textContent=(task.kind==='egg'?'🥚 Œuf':task.kind==='rare'?'✨ Pokémon rare':task.kind==='fossil'?'🦴 Fossile':task.kind==='evolution'?'🌿 Objet évolutif':task.kind==='ct'?'💿 CT':'🎲 Pokémon')+' #'+(i+1);const sub=document.createElement('small');sub.textContent=task.result||'En attente';btn.append(title,sub);btn.addEventListener('click',()=>{if(!drawBusy){drawSelected=i;drawRender()}});q.appendChild(btn)});const task=drawTasks[drawSelected];drawEl('drawName').textContent=task?(task.kind==='egg'?'Œuf aléatoire':task.kind==='rare'?'Pokémon rare':task.kind==='fossil'?'Fossile aléatoire':task.kind==='evolution'?'Objet évolutif aléatoire':task.kind==='ct'?'CT aléatoire':'Pokémon aléatoire'):'Choisis un tirage';drawEl('drawWheelText').textContent=task?(task.result||'Prêt pour le tirage'):'🥚 Prêt pour le tirage';drawEl('drawSpin').disabled=!task||drawBusy;drawEl('drawSpin').textContent=task&&task.result?'Relancer la roulette':'Lancer la roulette';drawEl('drawCopy').disabled=!task||!task.result||drawBusy}
-  function drawFromChest(result){
-    drawToken++;
-    drawTasks=[];
-    drawSelected=-1;
+  function drawAdd(kind,source=null,render=true){if(drawBusy||opening&&!source)return;drawTasks.push({kind,source,result:'',token:drawToken});if(drawSelected<0)drawSelected=0;if(render)drawRender()}
+  function drawRender(){const q=drawEl('drawQueue');q.innerHTML='';if(!drawTasks.length){q.innerHTML='<div class="themis-history-empty">Aucun tirage en attente. Ouvre un coffre ou ajoute un tirage.</div>'}drawTasks.forEach((task,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='themis-draw-item'+(i===drawSelected?' is-active':'');const title=document.createElement('strong');title.textContent=(task.kind==='egg'?'🥚 Œuf':task.kind==='rare'?'✨ Pokémon rare':task.kind==='fossil'?'🦴 Fossile':task.kind==='evolution'?'🌿 Objet évolutif':task.kind==='ct'?'💿 CT':'🎲 Pokémon')+' #'+(i+1)+(task.source?.owner?.player?' — '+task.source.owner.player:'');const sub=document.createElement('small');sub.textContent=task.result||'En attente';btn.append(title,sub);btn.addEventListener('click',()=>{if(!drawBusy){drawSelected=i;drawRender()}});q.appendChild(btn)});const task=drawTasks[drawSelected];drawEl('drawName').textContent=task?(task.kind==='egg'?'Œuf aléatoire':task.kind==='rare'?'Pokémon rare':task.kind==='fossil'?'Fossile aléatoire':task.kind==='evolution'?'Objet évolutif aléatoire':task.kind==='ct'?'CT aléatoire':'Pokémon aléatoire'):'Choisis un tirage';drawEl('drawWheelText').textContent=task?(task.result||'Prêt pour le tirage'):'🥚 Prêt pour le tirage';drawEl('drawSpin').disabled=opening||!task||drawBusy;drawEl('drawSpin').textContent=task&&task.result?'Relancer la roulette':'Lancer la roulette';drawEl('drawCopy').disabled=!task||!task.result||drawBusy;drawEl('drawAll').disabled=opening||drawBusy||!drawTasks.some(t=>!t.result);updateOpenControls()}
+  function drawFromChest(result, append=false){
+    if(!append){drawToken++;drawTasks=[];drawSelected=-1;}
     const fields=result.chestKey==='bienvenue'?[['welcome',result.welcome]]:result.chestKey==='equipe'?[['team',result.team]]:[['resources',result.resources],['special',result.special],['chance',result.chance]];
     for(const [key,reward] of fields){
       const text=String(reward||'');
@@ -1110,16 +1163,45 @@ button, input { font: inherit; }
       const fossil=text.match(/(\d+)\s*Fossiles?\s+aléatoires?/i);
       const evolution=text.match(/(\d+)\s*objets?\s+évolutifs?\s+aléatoires?/i);
       const ct=text.match(/(\d+)\s*CT\s+aléatoires?/i);
-      if(egg)for(let i=0;i<Number(egg[1]);i++)drawAdd('egg',{key,original:text});
-      if(pokemon)for(let i=0;i<Number(pokemon[1]);i++)drawAdd(pokemon[2]?'rare':'pokemon',{key,original:text});
-      if(fossil)for(let i=0;i<Number(fossil[1]);i++)drawAdd('fossil',{key,original:text});
-      if(evolution)for(let i=0;i<Number(evolution[1]);i++)drawAdd('evolution',{key,original:text});
-      if(ct)for(let i=0;i<Number(ct[1]);i++)drawAdd('ct',{key,original:text});
+      if(egg)for(let i=0;i<Number(egg[1]);i++)drawAdd('egg',{key,original:text,owner:result},false);
+      if(pokemon)for(let i=0;i<Number(pokemon[1]);i++)drawAdd(pokemon[2]?'rare':'pokemon',{key,original:text,owner:result},false);
+      if(fossil)for(let i=0;i<Number(fossil[1]);i++)drawAdd('fossil',{key,original:text,owner:result},false);
+      if(evolution)for(let i=0;i<Number(evolution[1]);i++)drawAdd('evolution',{key,original:text,owner:result},false);
+      if(ct)for(let i=0;i<Number(ct[1]);i++)drawAdd('ct',{key,original:text,owner:result},false);
     }
     drawRender();
   }
-  function drawSyncResult(){if(!lastResult)return;const groups={};drawTasks.forEach(t=>{if(t.source&&t.result&&t.token===drawToken){(groups[t.source.key]??=[]).push(t.result)}});for(const [key,values] of Object.entries(groups)){const original=drawTasks.find(t=>t.source&&t.source.key===key).source.original;lastResult[key]=original+' → '+values.join(' · ')}renderForumResult(lastResult);renderHistory()}
-  async function drawSpin(){const idx=drawSelected,task=drawTasks[idx];if(drawBusy||!task)return;const pool=drawCandidates(task.kind);if(!pool.length){drawEl('drawStatus').textContent='Aucune récompense admissible pour ce tirage (Pokédex ou liste des fossiles à vérifier).';return}drawBusy=true;drawRender();drawEl('drawWheel').classList.add('is-spinning');const start=performance.now();await new Promise(resolve=>{function tick(now){drawEl('drawWheelText').textContent=(task.kind==='egg'?'Œuf de ':'')+randomFrom(pool);if(now-start<2200)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)});task.result=(task.kind==='egg'?'Œuf de ':'')+randomFrom(pool);drawBusy=false;drawEl('drawWheel').classList.remove('is-spinning');drawRender();drawSyncResult();drawEl('drawStatus').textContent='Résultat obtenu : '+task.result}
+  function drawSyncResult(){
+    const owners=new Map();
+    for(const t of drawTasks){
+      if(!t.source||t.token!==drawToken)continue;
+      const {owner,key,original}=t.source;
+      if(!owners.has(owner))owners.set(owner,new Map());
+      const fields=owners.get(owner);
+      if(!fields.has(key))fields.set(key,{original,values:[],pending:0});
+      const field=fields.get(key);
+      if(t.result)field.values.push(t.result);else field.pending++;
+    }
+    for(const [owner,fields] of owners)for(const [key,f] of fields){
+      owner[key]=f.original+(f.values.length?' → '+f.values.join(' · '):'')+(batchResults.length&&f.pending?' ('+f.pending+' tirage(s) en attente)':'');
+    }
+    if(batchResults.length)renderBatch();
+    if(lastResult)renderForumResult(lastResult);
+    renderHistory();
+  }
+  function resolvePending(){
+    if(drawBusy)return;
+    for(const task of drawTasks){
+      if(task.result)continue;
+      const pool=drawCandidates(task.kind);
+      if(pool.length)task.result=(task.kind==='egg'?'Œuf de ':'')+randomFrom(pool);
+    }
+    drawRender();drawSyncResult();
+    const pending=drawTasks.filter(t=>!t.result).length;
+    drawEl('drawStatus').textContent=pending?pending+' tirage(s) encore en attente : vérifier le chargement du Pokédex.':'Tous les tirages aléatoires sont terminés.';
+  }
+  drawEl('drawAll').addEventListener('click',()=>{if(!opening)resolvePending()});
+  async function drawSpin(){const idx=drawSelected,task=drawTasks[idx];if(opening||drawBusy||!task)return;const pool=drawCandidates(task.kind);if(!pool.length){drawEl('drawStatus').textContent='Aucune récompense admissible pour ce tirage (Pokédex ou liste des fossiles à vérifier).';return}drawBusy=true;drawRender();drawEl('drawWheel').classList.add('is-spinning');const start=performance.now();await new Promise(resolve=>{function tick(now){drawEl('drawWheelText').textContent=(task.kind==='egg'?'Œuf de ':'')+randomFrom(pool);if(now-start<2200)requestAnimationFrame(tick);else resolve()}requestAnimationFrame(tick)});task.result=(task.kind==='egg'?'Œuf de ':'')+randomFrom(pool);drawBusy=false;drawEl('drawWheel').classList.remove('is-spinning');drawRender();drawSyncResult();drawEl('drawStatus').textContent='Résultat obtenu : '+task.result}
   drawEl('drawSpin').addEventListener('click',drawSpin);
   drawEl('drawCopy').addEventListener('click',async()=>{const t=drawTasks[drawSelected];if(!t?.result)return;try{await navigator.clipboard.writeText(t.result);drawEl('drawStatus').textContent='Résultat copié !'}catch{prompt('Copie le résultat :',t.result)}});
   drawEl('drawAddEgg').addEventListener('click',()=>drawAdd('egg'));
@@ -1132,6 +1214,7 @@ button, input { font: inherit; }
 
 
   function setChest(type) {
+    if(opening||drawBusy)return;
     selectedChest = type;
     const chest = CHESTS[type];
 
@@ -1161,6 +1244,7 @@ button, input { font: inherit; }
     document.querySelector(".themis-current-sub").textContent = isTeam ? "1 tirage commun à répartir" : (isWelcome ? "1 tirage unique" : "3 tirages garantis");
 
     renderProbabilityTables();
+    updateOpenControls();
   }
 
   function renderProbabilityTables() {
@@ -1313,7 +1397,7 @@ button, input { font: inherit; }
   }
 
   function renderForumResult(result) {
-    const html = minifyForumHtml(buildForumResultHtml(result));
+    const html = minifyForumHtml((batchResults.length?batchResults:[result]).map(buildForumResultHtml).join(''));
     forumCopyPanel.hidden = false;
     forumCode.value = html;
     forumPreview.innerHTML = html;
@@ -1331,10 +1415,19 @@ button, input { font: inherit; }
     }
 
     copyForumCodeBtn.textContent = "Code copié !";
-    setTimeout(() => copyForumCodeBtn.textContent = "Copier le code", 1400);
+    const copyBatchBtn=document.getElementById('copyBatch');
+    if(batchResults.length)copyBatchBtn.textContent="Résultats copiés !";
+    setTimeout(()=>{copyForumCodeBtn.textContent="Copier le code";copyBatchBtn.textContent="Copier tous les résultats";},1400);
   }
 
   async function openChest() {
+    if(opening||drawBusy)return;
+    setChest(selectedChest);
+    opening=true;
+    batchResults=[];batchPanel.hidden=true;
+    document.querySelector(".themis-result-grid").hidden=false;
+    updateOpenControls();
+    drawRender();
     openChestBtn.disabled = true;
     copyResultBtn.disabled = true;
     openState.textContent = "Ouverture en cours…";
@@ -1369,9 +1462,69 @@ button, input { font: inherit; }
     renderHistory();
     renderForumResult(lastResult);
     openState.textContent = "Coffre ouvert";
-    openChestBtn.disabled = false;
+    opening=false;
+    drawRender();
     copyResultBtn.disabled = false;
   }
+
+  function buildMemberResult(name,stable){
+    const chest=CHESTS[selectedChest];
+    const result={chestKey:selectedChest,chestName:chest.name,icon:chest.icon,player:name,stable};
+    const keys=selectedChest==='bienvenue'?['welcome']:['resources','special','chance'];
+    for(const key of keys)result[key]=weightedPick(chest[key]).reward;
+    return result;
+  }
+
+  async function copyMember(result,button){
+    const html=minifyForumHtml(buildForumResultHtml(result));
+    try{await navigator.clipboard.writeText(html);button.textContent='Copié !';}
+    catch(e){prompt('Copie le code du membre :',html);}
+    setTimeout(()=>button.textContent='Copier',1400);
+  }
+
+  function renderBatch(){
+    if(!batchResults.length)return;
+    const first=batchResults[0];
+    document.getElementById('batchTitle').textContent=first.chestName+' — '+(first.stable||"Écurie");
+    const pending=drawTasks.filter(t=>t.source&&t.token===drawToken&&!t.result).length;
+    document.getElementById('batchSummary').textContent=batchResults.length+' coffres ouverts'+(pending?' • '+pending+' tirage(s) aléatoire(s) en attente':' • Tous les tirages sont terminés');
+    const rows=document.getElementById('batchRows');rows.replaceChildren();
+    for(const result of batchResults){
+      const row=document.createElement('div');row.className='themis-batch-row'+(result.chestKey==='bienvenue'?' is-single':'');
+      const person=document.createElement('div');
+      const name=document.createElement('b');name.textContent=result.player;
+      const button=document.createElement('button');button.type='button';button.textContent='Copier';button.addEventListener('click',()=>copyMember(result,button));
+      person.append(name,button);row.append(person);
+      const fields=result.chestKey==='bienvenue'?[['Récompense',result.welcome]]:[['Ressources',result.resources],['Récompense spéciale',result.special],['Chance',result.chance]];
+      for(const [label,value] of fields){
+        const cell=document.createElement('div');const title=document.createElement('small');title.textContent=label;
+        const text=document.createElement('span');text.textContent=value;cell.append(title,text);row.append(cell);
+      }
+      rows.append(row);
+    }
+    batchPanel.hidden=false;
+  }
+
+  function openBatch(){
+    if(opening||drawBusy||selectedChest==='equipe')return;
+    const names=memberNames();if(!names.length)return;
+    opening=true;updateOpenControls();
+    try{
+      const stable=document.getElementById('stableName').value.trim();
+      batchResults=names.map(name=>buildMemberResult(name,stable));
+      lastResult=batchResults[0];
+      drawToken++;drawTasks=[];drawSelected=-1;
+      batchResults.forEach(result=>drawFromChest(result,true));
+      history.unshift(...batchResults);
+      document.querySelector(".themis-result-grid").hidden=true;
+      openState.textContent=batchResults.length+' coffres ouverts';
+      document.querySelector(".themis-current-sub").textContent='Tirage groupé';
+      resolvePending();
+      copyResultBtn.disabled=false;
+    }finally{opening=false;drawRender();}
+  }
+  openBatchBtn.addEventListener('click',openBatch);
+  document.getElementById('copyBatch').addEventListener('click',copyForumCode);
 
   function renderHistory() {
     historyList.innerHTML = "";
