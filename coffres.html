@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Coffres des Écuries — Themis Trials</title>
+<title>Coffres des Écuries : Themis Trials</title>
 
 <style>
 :root {
@@ -703,8 +703,8 @@ button, input { font: inherit; }
 .themis-batch-row span{font-size:12px;line-height:1.5;overflow-wrap:anywhere}
 .themis-batch-row button{margin-top:8px;padding:6px 9px;border:1px solid var(--bord-surface);border-radius:6px;background:var(--bg-fond);color:var(--txt-noir-neutre);cursor:pointer;font-size:11px}
 @media(max-width:700px){.themis-batch-row,.themis-batch-row.is-single{grid-template-columns:1fr}}
-/* Mode stream — identité visuelle Themis Trials */
-.themis-stream[hidden],.themis-stream-summary[hidden],.themis-stream-cards[hidden],.themis-stream-chest[hidden],#streamReplay[hidden]{display:none!important}
+/* Mode stream : identité visuelle Themis Trials */
+.themis-stream[hidden],.themis-stream-summary[hidden],.themis-stream-cards[hidden],#streamReplay[hidden]{display:none!important}
 body.themis-stream-on{overflow:hidden}
 .themis-stream{
   --stream-accent:var(--or);
@@ -751,31 +751,10 @@ body.themis-stream-on{overflow:hidden}
 .themis-stream-eyebrow{font-size:clamp(11px,1.15vw,15px);font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#fff;margin:0 0 6px;overflow-wrap:anywhere;text-shadow:0 1px 3px #151b1e33}
 .themis-stream-name{margin:0;color:#fff;font:400 clamp(36px,5.1vw,80px)/1.02 Coolvetica,Inter,Arial,sans-serif;overflow-wrap:anywhere;text-shadow:0 2px 6px #151b1e26}
 .themis-stream-count{color:#fff;font-size:13px;font-weight:800;margin:10px 0 0;text-shadow:0 1px 3px #151b1e33}
-.themis-stream-chest{position:relative;width:clamp(116px,14vw,194px);height:clamp(94px,15vh,145px);margin:clamp(14px,2vh,22px) auto;isolation:isolate;perspective:500px;flex:none}
-.themis-stream-chest::before{content:"";position:absolute;inset:-30%;background:radial-gradient(ellipse,color-mix(in srgb,var(--stream-accent) 45%,transparent),transparent 68%);opacity:.2;transition:opacity .5s;z-index:-1}
-.themis-stream-chest-base{
-  position:absolute;left:4%;right:4%;bottom:4%;height:55%;border:3px solid var(--stream-accent);
-  background:linear-gradient(180deg,var(--bg-bleu-light),var(--bg-bleu-second));
-  border-radius:8px 8px 14px 14px;box-shadow:inset 0 -8px 0 #151b1e16,0 12px 22px #151b1e1A;
-}
-.themis-stream-chest-base::before,.themis-stream-chest-base::after{content:"";position:absolute;top:0;bottom:0;width:12%;background:var(--stream-accent);opacity:.94}
-.themis-stream-chest-base::before{left:10%}.themis-stream-chest-base::after{right:10%}
-.themis-stream-chest-lid{
-  position:absolute;left:0;right:0;bottom:56%;height:42%;border:3px solid var(--stream-accent);border-radius:26px 26px 8px 8px;
-  background:linear-gradient(180deg,#f0f3f4,var(--bg-bleu-light));box-shadow:inset 0 -7px 0 #72a9c02e;
-  transform-origin:50% 100%;transition:transform .65s cubic-bezier(.17,.8,.25,1.2);z-index:2;
-}
-.themis-stream-chest-lock{position:absolute;left:50%;bottom:42%;transform:translateX(-50%);background:var(--bg-fond);border:2px solid var(--stream-accent);border-radius:6px;width:24%;height:23%;z-index:3;display:grid;place-items:center;color:var(--txt-orange);font-size:17px}
-.themis-stream-chest.is-opening{animation:themisChestShake .42s ease-in-out 2}
-.themis-stream-chest.is-open .themis-stream-chest-lid{transform:rotateX(-72deg) translateY(-12px)}
-.themis-stream-chest.is-open::before{opacity:1;animation:themisGlow 1.8s ease-out}
-.themis-stream-chest.is-open .themis-stream-chest-lock{opacity:0}
-@keyframes themisChestShake{0%,100%{transform:rotate(0)}25%{transform:rotate(-5deg)}75%{transform:rotate(5deg)}}
-@keyframes themisGlow{0%{transform:scale(.8);opacity:0}40%{transform:scale(1.7);opacity:1}100%{transform:scale(1);opacity:.7}}
-.themis-stream-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.25vw,18px);width:100%;margin:0 auto}
+.themis-stream-cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.25vw,18px);width:100%;margin:18px auto 0}
 .themis-stream-cards.is-single{grid-template-columns:minmax(0,1fr);max-width:620px}
 .themis-stream-card{
-  min-height:clamp(150px,22vh,245px);padding:clamp(14px,2vw,28px);border:1px solid var(--bord-surface);
+  min-height:clamp(170px,29vh,320px);padding:clamp(14px,2vw,28px);border:1px solid var(--bord-surface);
   border-radius:12px;background:var(--bg-neutre);display:flex;flex-direction:column;align-items:center;justify-content:center;
   gap:10px;overflow:hidden;position:relative;box-shadow:0 4px 12px #151b1e08;
 }
@@ -805,7 +784,6 @@ body.themis-stream-on{overflow:hidden}
   .themis-stream-cards{grid-template-columns:1fr}
   .themis-stream-card{min-height:108px;gap:5px}
   .themis-stream-card-icon{font-size:25px}
-  .themis-stream-chest{margin:14px auto}
   .themis-stream-summary-row{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.themis-stream *{animation:none!important;transition:none!important}}
@@ -933,7 +911,7 @@ body.themis-stream-on{overflow:hidden}
             <div class="themis-result-index">Tirage 01</div>
             <div class="themis-result-category">Ressources</div>
             <div class="themis-result-icon">🎒</div>
-            <div class="themis-result-value">—</div>
+            <div class="themis-result-value">:</div>
             <div class="themis-result-proba">Le résultat apparaîtra ici.</div>
           </article>
 
@@ -941,7 +919,7 @@ body.themis-stream-on{overflow:hidden}
             <div class="themis-result-index">Tirage 02</div>
             <div class="themis-result-category">Récompense spéciale</div>
             <div class="themis-result-icon">💎</div>
-            <div class="themis-result-value">—</div>
+            <div class="themis-result-value">:</div>
             <div class="themis-result-proba">Le résultat apparaîtra ici.</div>
           </article>
 
@@ -949,7 +927,7 @@ body.themis-stream-on{overflow:hidden}
             <div class="themis-result-index">Tirage 03</div>
             <div class="themis-result-category">Chance</div>
             <div class="themis-result-icon">✨</div>
-            <div class="themis-result-value">—</div>
+            <div class="themis-result-value">:</div>
             <div class="themis-result-proba">Le résultat apparaîtra ici.</div>
           </article>
         </div>
@@ -1023,7 +1001,6 @@ body.themis-stream-on{overflow:hidden}
       <h1 class="themis-stream-name" id="streamName"></h1>
       <p class="themis-stream-count" id="streamCount"></p>
     </div>
-    <div class="themis-stream-chest" id="streamChest" aria-hidden="true"><div class="themis-stream-chest-base"></div><div class="themis-stream-chest-lid"></div><div class="themis-stream-chest-lock">◆</div></div>
     <div class="themis-stream-cards" id="streamCards"></div>
     <div class="themis-stream-summary" id="streamSummary" hidden></div>
   </div>
@@ -1287,10 +1264,10 @@ body.themis-stream-on{overflow:hidden}
   const drawNorm=x=>String(x||'').toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim();
   function drawCsv(src){let rows=[],row=[],cell='',quoted=false;for(let i=0;i<src.length;i++){const c=src[i],next=src[i+1];if(c==='"'&&quoted&&next==='"'){cell+='"';i++}else if(c==='"')quoted=!quoted;else if(c===','&&!quoted){row.push(cell);cell=''}else if((c==='\n'||c==='\r')&&!quoted){if(c==='\r'&&next==='\n')i++;row.push(cell);rows.push(row);row=[];cell=''}else cell+=c}if(cell||row.length){row.push(cell);rows.push(row)}return rows.filter(r=>r.some(x=>x.trim()))}
   function drawField(o,aliases){const keys=Object.keys(o);for(const a of aliases){const k=keys.find(k=>drawNorm(k)===drawNorm(a));if(k)return String(o[k]||'').trim()}return ''}
-  async function drawLoadDex(){try{const res=await fetch(DRAW_DEX_URL);if(!res.ok)throw Error('HTTP '+res.status);const rows=drawCsv(await res.text()),headers=rows.shift();drawDex=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h.trim(),(row[i]||'').trim()])));drawEl('drawStatus').textContent='✓ Pokédex chargé : '+drawDex.length+' entrées.';if(batchResults.length&&!drawBusy&&drawTasks.some(t=>!t.result))resolvePending()}catch(e){drawEl('drawStatus').textContent='Impossible de charger le Pokédex : '+e.message+' — Vérifie le partage du Google Sheet.'}}
-  function drawCandidates(kind){if(kind==='fossil')return FOSSILES.slice();if(kind==='evolution')return EVOLUTION_ITEMS.slice();if(kind==='ct')return CT_GEN9.map((nom,i)=>'CT '+String(i+1).padStart(3,'0')+' — '+nom);return drawDex.filter(p=>{const name=drawField(p,['nom','name','pokemon','pokémon']);const rarity=drawNorm(drawField(p,['rare','rareté','rarete','rarity']));const zone=drawField(p,['zone','zones','zone de capture']);if(!name||!zone)return false;return kind!=='rare'||rarity==='rare'}).map(p=>drawField(p,['nom','name','pokemon','pokémon']))}
+  async function drawLoadDex(){try{const res=await fetch(DRAW_DEX_URL);if(!res.ok)throw Error('HTTP '+res.status);const rows=drawCsv(await res.text()),headers=rows.shift();drawDex=rows.map(row=>Object.fromEntries(headers.map((h,i)=>[h.trim(),(row[i]||'').trim()])));drawEl('drawStatus').textContent='✓ Pokédex chargé : '+drawDex.length+' entrées.';if(batchResults.length&&!drawBusy&&drawTasks.some(t=>!t.result))resolvePending()}catch(e){drawEl('drawStatus').textContent='Impossible de charger le Pokédex : '+e.message+' : Vérifie le partage du Google Sheet.'}}
+  function drawCandidates(kind){if(kind==='fossil')return FOSSILES.slice();if(kind==='evolution')return EVOLUTION_ITEMS.slice();if(kind==='ct')return CT_GEN9.map((nom,i)=>'CT '+String(i+1).padStart(3,'0')+' : '+nom);return drawDex.filter(p=>{const name=drawField(p,['nom','name','pokemon','pokémon']);const rarity=drawNorm(drawField(p,['rare','rareté','rarete','rarity']));const zone=drawField(p,['zone','zones','zone de capture']);if(!name||!zone)return false;return kind!=='rare'||rarity==='rare'}).map(p=>drawField(p,['nom','name','pokemon','pokémon']))}
   function drawAdd(kind,source=null,render=true){if(drawBusy||opening&&!source)return;drawTasks.push({kind,source,result:'',token:drawToken});if(drawSelected<0)drawSelected=0;if(render)drawRender()}
-  function drawRender(){const q=drawEl('drawQueue');q.innerHTML='';if(!drawTasks.length){q.innerHTML='<div class="themis-history-empty">Aucun tirage en attente. Ouvre un coffre ou ajoute un tirage.</div>'}drawTasks.forEach((task,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='themis-draw-item'+(i===drawSelected?' is-active':'');const title=document.createElement('strong');title.textContent=(task.kind==='egg'?'🥚 Œuf':task.kind==='rare'?'✨ Pokémon rare':task.kind==='fossil'?'🦴 Fossile':task.kind==='evolution'?'🌿 Objet évolutif':task.kind==='ct'?'💿 CT':'🎲 Pokémon')+' #'+(i+1)+(task.source?.owner?.player?' — '+task.source.owner.player:'');const sub=document.createElement('small');sub.textContent=task.result||'En attente';btn.append(title,sub);btn.addEventListener('click',()=>{if(!drawBusy){drawSelected=i;drawRender()}});q.appendChild(btn)});const task=drawTasks[drawSelected];drawEl('drawName').textContent=task?(task.kind==='egg'?'Œuf aléatoire':task.kind==='rare'?'Pokémon rare':task.kind==='fossil'?'Fossile aléatoire':task.kind==='evolution'?'Objet évolutif aléatoire':task.kind==='ct'?'CT aléatoire':'Pokémon aléatoire'):'Choisis un tirage';drawEl('drawWheelText').textContent=task?(task.result||'Prêt pour le tirage'):'🥚 Prêt pour le tirage';drawEl('drawSpin').disabled=opening||!task||drawBusy;drawEl('drawSpin').textContent=task&&task.result?'Relancer la roulette':'Lancer la roulette';drawEl('drawCopy').disabled=!task||!task.result||drawBusy;drawEl('drawAll').disabled=opening||drawBusy||!drawTasks.some(t=>!t.result);updateOpenControls()}
+  function drawRender(){const q=drawEl('drawQueue');q.innerHTML='';if(!drawTasks.length){q.innerHTML='<div class="themis-history-empty">Aucun tirage en attente. Ouvre un coffre ou ajoute un tirage.</div>'}drawTasks.forEach((task,i)=>{const btn=document.createElement('button');btn.type='button';btn.className='themis-draw-item'+(i===drawSelected?' is-active':'');const title=document.createElement('strong');title.textContent=(task.kind==='egg'?'🥚 Œuf':task.kind==='rare'?'✨ Pokémon rare':task.kind==='fossil'?'🦴 Fossile':task.kind==='evolution'?'🌿 Objet évolutif':task.kind==='ct'?'💿 CT':'🎲 Pokémon')+' #'+(i+1)+(task.source?.owner?.player?' : '+task.source.owner.player:'');const sub=document.createElement('small');sub.textContent=task.result||'En attente';btn.append(title,sub);btn.addEventListener('click',()=>{if(!drawBusy){drawSelected=i;drawRender()}});q.appendChild(btn)});const task=drawTasks[drawSelected];drawEl('drawName').textContent=task?(task.kind==='egg'?'Œuf aléatoire':task.kind==='rare'?'Pokémon rare':task.kind==='fossil'?'Fossile aléatoire':task.kind==='evolution'?'Objet évolutif aléatoire':task.kind==='ct'?'CT aléatoire':'Pokémon aléatoire'):'Choisis un tirage';drawEl('drawWheelText').textContent=task?(task.result||'Prêt pour le tirage'):'🥚 Prêt pour le tirage';drawEl('drawSpin').disabled=opening||!task||drawBusy;drawEl('drawSpin').textContent=task&&task.result?'Relancer la roulette':'Lancer la roulette';drawEl('drawCopy').disabled=!task||!task.result||drawBusy;drawEl('drawAll').disabled=opening||drawBusy||!drawTasks.some(t=>!t.result);updateOpenControls()}
   function drawFromChest(result, append=false){
     if(!append){drawToken++;drawTasks=[];drawSelected=-1;}
     const fields=result.chestKey==='bienvenue'?[['welcome',result.welcome]]:result.chestKey==='equipe'?[['team',result.team]]:[['resources',result.resources],['special',result.special],['chance',result.chance]];
@@ -1321,7 +1298,7 @@ body.themis-stream-on{overflow:hidden}
       if(t.result)field.values.push(t.result);else field.pending++;
     }
     for(const [owner,fields] of owners)for(const [key,f] of fields){
-      owner[key]=f.original+(f.values.length?' → '+f.values.join(' · '):'')+(batchResults.length&&f.pending?' ('+f.pending+' tirage(s) en attente)':'');
+      owner[key]=f.original+(f.values.length?' : '+f.values.join(' · '):'')+(batchResults.length&&f.pending?' ('+f.pending+' tirage(s) en attente)':'');
     }
     if(batchResults.length)renderBatch();
     refreshStreamRevealed();
@@ -1624,7 +1601,7 @@ body.themis-stream-on{overflow:hidden}
   function renderBatch(){
     if(!batchResults.length)return;
     const first=batchResults[0];
-    document.getElementById('batchTitle').textContent=first.chestName+' — '+(first.stable||"Écurie");
+    document.getElementById('batchTitle').textContent=first.chestName+' : '+(first.stable||"Écurie");
     const pending=drawTasks.filter(t=>t.source&&t.token===drawToken&&!t.result).length;
     document.getElementById('batchSummary').textContent=batchResults.length+' coffres ouverts'+(pending?' • '+pending+' tirage(s) aléatoire(s) en attente':' • Tous les tirages sont terminés');
     const rows=document.getElementById('batchRows');rows.replaceChildren();
@@ -1751,7 +1728,6 @@ body.themis-stream-on{overflow:hidden}
     streamEl('streamName').textContent=result.player;
     streamEl('streamCount').textContent='Coffre '+(index+1)+' sur '+batchResults.length;
     streamEl('streamProgress').style.width=(index/batchResults.length*100)+'%';
-    streamEl('streamChest').hidden=false;streamEl('streamChest').classList.remove('is-opening','is-open');
     streamEl('streamCards').hidden=false;streamEl('streamSummary').hidden=true;
     const cards=streamEl('streamCards');cards.replaceChildren();cards.classList.toggle('is-single',streamKeys(result).length===1);
     streamKeys(result).forEach(key=>{
@@ -1768,11 +1744,8 @@ body.themis-stream-on{overflow:hidden}
   async function streamReveal(){
     if(streamPhase!=='ready'||streamScreen.hidden)return;
     stopStreamTimer();streamPhase='revealing';streamNext.disabled=true;streamNext.textContent='Ouverture…';
-    const token=++streamToken,result=batchResults[streamIndex],chest=CHESTS[result.chestKey],box=streamEl('streamChest');
-    streamEl('streamHint').textContent='Ouverture du coffre…';box.classList.add('is-opening');
-    await streamWait(streamDelay(720));if(!streamActive(token))return;
-    box.classList.remove('is-opening');box.classList.add('is-open');
-    await streamWait(streamDelay(370));if(!streamActive(token))return;
+    const token=++streamToken,result=batchResults[streamIndex],chest=CHESTS[result.chestKey];
+    streamEl('streamHint').textContent='Ouverture du coffre…';
     for(const card of streamEl('streamCards').children){
       const key=card.dataset.rewardKey,value=card.querySelector('.themis-stream-card-value');
       card.classList.remove('is-waiting');card.classList.add('is-rolling');
@@ -1789,7 +1762,7 @@ body.themis-stream-on{overflow:hidden}
     }
     streamPhase='revealed';streamNext.disabled=false;
     streamEl('streamProgress').style.width=((streamIndex+1)/batchResults.length*100)+'%';
-    streamNext.textContent=streamIndex+1===batchResults.length?'Voir le récapitulatif':'Membre suivant →';
+    streamNext.textContent=streamIndex+1===batchResults.length?'Voir le récapitulatif':'Membre suivant';
     streamEl('streamHint').textContent='Récompenses de '+result.player+' révélées';
     if(streamEl('streamAuto').checked)scheduleStreamNext(2400);
   }
@@ -1817,7 +1790,7 @@ body.themis-stream-on{overflow:hidden}
   function streamFinish(){
     stopStreamTimer();streamPhase='summary';streamEl('streamName').textContent='Tous les coffres sont ouverts !';
     streamEl('streamCount').textContent=batchResults.length+' membres récompensés';
-    streamEl('streamChest').hidden=true;streamEl('streamCards').replaceChildren();streamEl('streamCards').hidden=true;
+    streamEl('streamCards').replaceChildren();streamEl('streamCards').hidden=true;
     streamEl('streamProgress').style.width='100%';
     renderStreamSummary();streamEl('streamSummary').hidden=false;
     streamNext.disabled=false;streamNext.textContent='Retour au staff';streamEl('streamHint').textContent='Le code de toutes les récompenses est prêt dans le panneau staff.';
