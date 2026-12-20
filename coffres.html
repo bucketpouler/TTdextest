@@ -787,6 +787,44 @@ body.themis-stream-on{overflow:hidden}
   .themis-stream-summary-row{grid-template-columns:1fr}
 }
 @media(prefers-reduced-motion:reduce){.themis-stream *{animation:none!important;transition:none!important}}
+/* Préparer l'écurie suivante sans quitter la scène */
+#streamSetup[hidden],#streamSummaryActions[hidden],#streamCopySessionStaff[hidden]{display:none!important}
+.themis-stream-setup{width:min(720px,100%);margin:18px auto 0;padding:24px;text-align:left;background:var(--bg-neutre);border:1px solid var(--bord-surface);border-radius:12px}
+.themis-stream-setup label{display:block;color:var(--txt-noir-neutre);font-size:11px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;margin:0 0 7px}
+.themis-stream-setup input,.themis-stream-setup textarea,.themis-stream-setup select{display:block;width:100%;margin-bottom:16px;border:1px solid var(--bord-surface);border-radius:8px;background:var(--bg-fond);color:var(--txt-noir-neutre);font:500 14px/1.5 Inter,Arial,sans-serif;padding:12px}
+.themis-stream-setup textarea{min-height:145px;resize:vertical}
+.themis-stream-setup .themis-stream-controls{justify-content:flex-end}
+.themis-stream-setup-error{font-size:13px;font-weight:700;color:var(--txt-orange);margin:0 0 12px}
+.themis-stream-summary-actions{display:flex;justify-content:center;align-items:center;gap:8px;flex-wrap:wrap;margin:15px auto 0}
+.themis-stream-summary-group{font:400 27px Coolvetica,Arial,sans-serif;color:var(--txt-noir-neutre);margin:9px 0 0}
+.themis-stream-summary-actions button{background:var(--bg-bleu-second);border-color:var(--bord-bleu-second);color:white}
+@media(max-width:680px){.themis-stream-setup{padding:16px}.themis-stream-setup .themis-stream-controls{justify-content:stretch}.themis-stream-setup .themis-stream-controls button{flex:1}}
+/* Programmation du live à partir du doc écuries */
+.themis-live-plan{padding:24px;margin-bottom:16px}
+.themis-live-head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px;flex-wrap:wrap}
+.themis-live-head p{margin:5px 0 0}
+.themis-live-form{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) auto;gap:10px;align-items:end;margin:18px 0 8px}
+.themis-live-form label{display:block;font-size:10px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--txt-noir-neutre);margin:0 0 7px}
+.themis-live-form select{display:block;width:100%;min-height:44px;padding:10px 12px;border:1px solid var(--bord-surface);border-radius:8px;color:var(--txt-noir-neutre);background:var(--bg-neutre);font:700 13px Inter,Arial,sans-serif}
+.themis-live-plan button{font:800 12px Inter,Arial,sans-serif;cursor:pointer}
+.themis-live-plan button:disabled{opacity:.45;cursor:not-allowed}
+.themis-live-add,.themis-live-reload,.themis-live-remove,.themis-live-move{min-height:42px;padding:9px 13px;border:1px solid var(--bord-surface);border-radius:8px;background:var(--bg-neutre);color:var(--txt-noir-neutre)}
+.themis-live-add{background:var(--bg-bleu-second);border-color:var(--bord-bleu-second);color:#fff}
+.themis-live-status{font-size:12px;color:var(--txt-noir-neutre);margin:8px 0}
+.themis-live-status.is-error{color:var(--txt-orange)}
+.themis-live-preview{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:10px 0 18px;font-size:12px}
+.themis-live-chip{padding:6px 10px;border:1px solid var(--bord-surface);border-radius:6px;background:var(--bg-fond);font-size:12px;color:var(--txt-noir-neutre)}
+.themis-live-queue{display:grid;gap:8px;margin:12px 0}
+.themis-live-row{display:grid;grid-template-columns:minmax(105px,1fr) minmax(120px,1fr) minmax(0,2fr) auto;gap:14px;align-items:center;padding:11px 14px;border:1px solid var(--bord-surface);border-radius:8px;background:var(--bg-neutre);border-left:5px solid var(--queue-color,var(--bg-bleu-second))}
+.themis-live-row strong{display:block;color:var(--txt-noir-neutre);font-size:14px}
+.themis-live-row small{display:block;font-size:11px;color:var(--txt-noir-neutre);margin-top:3px;line-height:1.5;overflow-wrap:anywhere}
+.themis-live-row-actions{display:flex;gap:6px;flex-wrap:wrap}
+.themis-live-row-actions button{min-height:32px;padding:6px 9px}
+.themis-live-footer{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;flex-wrap:wrap}
+.themis-live-footer .themis-open-btn{width:auto;padding:0 22px}
+#liveResume[hidden],#streamCopySession[hidden],#streamSummaryToggle[hidden]{display:none!important}
+.themis-stream-eyebrow.has-team-color::before{content:"";display:inline-block;width:11px;height:11px;border-radius:4px;background:var(--stream-team);border:1px solid rgba(255,255,255,.8);vertical-align:1px;margin-right:8px}
+@media(max-width:680px){.themis-live-form,.themis-live-row{grid-template-columns:1fr}.themis-live-plan{padding:16px}.themis-live-footer .themis-open-btn{width:100%}}
 </style>
 </head>
 
@@ -806,6 +844,27 @@ body.themis-stream-on{overflow:hidden}
     <div class="themis-chest-hero-mark">🎁</div>
   </section>
 
+  <section class="themis-panel themis-live-plan">
+    <div class="themis-live-head">
+      <div><h2 class="themis-section-title">Programme du live</h2><p class="themis-section-desc">Choisis les écuries et leurs coffres : les membres sont importés du document des écuries.</p></div>
+      <button id="liveReload" class="themis-live-reload" type="button">Actualiser les écuries</button>
+    </div>
+    <p id="liveSheetStatus" class="themis-live-status" role="status">Chargement du document des écuries…</p>
+    <div class="themis-live-form">
+      <div><label for="liveTeam">Écurie</label><select id="liveTeam" disabled><option value="">Chargement…</option></select></div>
+      <div><label for="liveChest">Coffre à ouvrir</label><select id="liveChest"><option value="or">Coffre Or</option><option value="argent">Coffre Argent</option><option value="bronze">Coffre Bronze</option><option value="chocolat">Coffre en Chocolat</option><option value="bienvenue">Coffre de bienvenue</option><option value="equipe">Coffre d'Équipe (un butin commun)</option></select></div>
+      <button id="liveAdd" type="button" class="themis-live-add" disabled>Ajouter au programme</button>
+    </div>
+    <div id="liveMembers" class="themis-live-preview"></div>
+    <div id="liveQueue" class="themis-live-queue"></div>
+    <div class="themis-live-footer">
+      <p class="themis-live-status" id="liveQueueStatus" role="status">Aucune écurie programmée.</p>
+      <div class="themis-live-row-actions">
+        <button id="liveResume" class="themis-open-btn" type="button" hidden>Reprendre le live</button>
+        <button id="liveStart" class="themis-open-btn" type="button" disabled>Lancer le mode stream</button>
+      </div>
+    </div>
+  </section>
   <div class="themis-chest-layout">
 
     <aside class="themis-panel themis-chest-sidebar">
@@ -938,6 +997,7 @@ body.themis-stream-on{overflow:hidden}
         <p class="themis-section-desc" id="batchSummary"></p>
         <div id="batchRows"></div>
         <button class="themis-copy-btn" id="copyBatch" type="button">Copier tous les résultats</button>
+        <button class="themis-copy-btn" id="streamCopySessionStaff" type="button" hidden>Copier toutes les écuries du live</button>
         <button class="themis-copy-btn" id="streamReplay" type="button">Revoir les ouvertures en mode stream</button>
       </div>
 
@@ -1003,6 +1063,23 @@ body.themis-stream-on{overflow:hidden}
     </div>
     <div class="themis-stream-cards" id="streamCards"></div>
     <div class="themis-stream-summary" id="streamSummary" hidden></div>
+    <div class="themis-stream-summary-actions" id="streamSummaryActions" hidden>
+      <button type="button" id="streamCopyGroup">Copier cette écurie</button>
+      <button type="button" id="streamCopySession">Copier toutes les écuries du live</button>
+      <button type="button" id="streamSummaryToggle">Afficher toutes les écuries</button>
+    </div>
+    <form class="themis-stream-setup" id="streamSetup" hidden>
+      <label for="streamStableInput">Nom de l'écurie</label>
+      <input id="streamStableInput" type="text" placeholder="Nom de l'écurie" required>
+      <label for="streamChestInput">Type de coffre par membre</label>
+      <select id="streamChestInput">
+        <option value="or">Coffre Or</option><option value="argent">Coffre Argent</option><option value="bronze">Coffre Bronze</option><option value="chocolat">Coffre en Chocolat</option><option value="bienvenue">Coffre de bienvenue</option>
+      </select>
+      <label for="streamMembersInput">Membres de l'écurie (un nom par ligne)</label>
+      <textarea id="streamMembersInput" placeholder="Nom du personnage 1&#10;Nom du personnage 2" required></textarea>
+      <p class="themis-stream-setup-error" id="streamSetupError" role="status"></p>
+      <div class="themis-stream-controls"><button type="button" id="streamSetupCancel">Annuler</button><button type="submit" class="themis-stream-next">Lancer les ouvertures</button></div>
+    </form>
   </div>
   <div class="themis-stream-bottom">
     <div id="streamHint" role="status" aria-live="polite"></div>
@@ -1206,6 +1283,100 @@ body.themis-stream-on{overflow:hidden}
   let lastResult = null;
   let batchResults = [];
   let opening = false;
+  const livePlan={groups:[],index:0,active:false};
+  const liveQueue=[];
+  let liveRoster=new Map(),liveLoading=false,liveReady=false;
+  const LIVE_ROSTER_URL='https://docs.google.com/spreadsheets/d/1nKnLXZUco56hWFVUwGCz3ySCOB1rBnKyfC_6anjG60I/export?format=csv&gid=0';
+  const liveEl=id=>document.getElementById(id);
+  const liveNorm=x=>String(x??'').replace(/^\uFEFF/,'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase().replace(/[_-]+/g,' ').replace(/\s+/g,' ');
+  function liveParseRoster(csv){
+    const rows=drawCsv(csv);
+    if(!rows.length)throw Error('Document vide');
+    const headers=rows.shift().map(liveNorm),teamIndex=headers.indexOf('ecurie'),colorIndex=headers.indexOf('couleur');
+    const memberIndices=[1,2,3,4,5].map(i=>headers.indexOf('membre '+i));
+    if(teamIndex<0||memberIndices.some(i=>i<0))throw Error('Colonnes Écurie et Membre 1 à Membre 5 introuvables');
+    const result=new Map();
+    for(const row of rows){
+      const team=String(row[teamIndex]||'').trim();if(!team)continue;
+      const key=liveNorm(team);
+      if(result.has(key))throw Error("Écurie présente plusieurs fois : "+team);
+      let color=String(row[colorIndex]||'').trim();if(!color.startsWith('#'))color='#'+color;
+      if(!/^#[0-9a-f]{6}$/i.test(color))color='#72A9C0';
+      const seen=new Set(),members=[];
+      for(const i of memberIndices){
+        const name=String(row[i]||'').trim(),n=liveNorm(name);
+        if(!name||!n||[':', '\u2014','non','n/a'].includes(n)||seen.has(n))continue;
+        seen.add(n);members.push(name);
+      }
+      result.set(key,{key,name:team,color,members});
+    }
+    if(!result.size)throw Error('Aucune écurie trouvée');
+    return result;
+  }
+  async function liveLoadRoster(){
+    if(liveLoading||livePlan.active)return;
+    liveLoading=true;liveReady=false;liveEl('liveSheetStatus').classList.remove('is-error');
+    liveEl('liveSheetStatus').textContent='Chargement du document des écuries…';renderLiveQueue();
+    const controller=new AbortController(),timeout=setTimeout(()=>controller.abort(),12000);
+    try{
+      const response=await fetch(LIVE_ROSTER_URL,{cache:'no-store',signal:controller.signal});
+      if(!response.ok)throw Error('HTTP '+response.status);
+      liveRoster=liveParseRoster(await response.text());
+      liveReady=true;
+      const select=liveEl('liveTeam'),old=select.value;select.replaceChildren();
+      for(const team of liveRoster.values()){
+        const option=document.createElement('option');option.value=team.key;option.textContent=team.name+' ('+team.members.length+' membre(s))';select.append(option);
+      }
+      if(liveRoster.has(old))select.value=old;
+      else select.value=liveRoster.keys().next().value;
+      liveEl('liveSheetStatus').textContent=liveRoster.size+' écuries chargées depuis le Google Sheets.';
+      // Actualisation des membres avant le début du live, sans modifier les coffres programmés.
+      for(const entry of liveQueue){
+        const team=liveRoster.get(entry.key);entry.members=team?[...team.members]:[];if(team){entry.name=team.name;entry.color=team.color;}
+      }
+    }catch(error){
+      liveEl('liveSheetStatus').classList.add('is-error');
+      liveEl('liveSheetStatus').textContent='Impossible de charger le document : '+error.message+'. Vérifie que le Google Sheets est accessible en lecture, puis actualise.';
+    }finally{clearTimeout(timeout);liveLoading=false;renderLivePreview();renderLiveQueue();}
+  }
+  function liveCount(entry){return entry.type==='equipe'?1:entry.members.length;}
+  function renderLivePreview(){
+    const box=liveEl('liveMembers');box.replaceChildren();
+    const team=liveRoster.get(liveEl('liveTeam').value);
+    if(!team||!liveReady)return;
+    for(const name of team.members){const chip=document.createElement('span');chip.className='themis-live-chip';chip.textContent=name;box.append(chip);}
+    if(!team.members.length)box.textContent='Aucun membre renseigné pour cette écurie.';
+  }
+  function renderLiveQueue(){
+    const list=liveEl('liveQueue');list.replaceChildren();
+    liveQueue.forEach((entry,index)=>{
+      const row=document.createElement('div');row.className='themis-live-row';row.style.setProperty('--queue-color',entry.color);
+      const name=document.createElement('strong');name.textContent=entry.name;
+      const chest=document.createElement('div');const title=document.createElement('strong');title.textContent=CHESTS[entry.type].name;const count=document.createElement('small');count.textContent=liveCount(entry)+' coffre(s)';chest.append(title,count);
+      const members=document.createElement('small');members.textContent=entry.type==='equipe'?'Butin à partager':entry.members.join(' • ')||'Aucun membre';
+      const actions=document.createElement('div');actions.className='themis-live-row-actions';
+      function control(label,disabled,fn){const b=document.createElement('button');b.type='button';b.className='themis-live-move';b.textContent=label;b.disabled=disabled||livePlan.active;b.addEventListener('click',()=>{if(!livePlan.active){fn();renderLiveQueue();}});actions.append(b);}
+      control('Monter',index===0,()=>{[liveQueue[index-1],liveQueue[index]]=[liveQueue[index],liveQueue[index-1]];});
+      control('Descendre',index===liveQueue.length-1,()=>{[liveQueue[index],liveQueue[index+1]]=[liveQueue[index+1],liveQueue[index]];});
+      control('Retirer',false,()=>liveQueue.splice(index,1));
+      row.append(name,chest,members,actions);list.append(row);
+    });
+    const planned=liveQueue.reduce((n,x)=>n+liveCount(x),0);
+    liveEl('liveQueueStatus').textContent=livePlan.active?'Live en cours : '+(livePlan.index+1)+' groupe(s) sur '+livePlan.groups.length:liveQueue.length?liveQueue.length+' tirage(s) programmé(s) • '+planned+' coffre(s)':'Aucune écurie programmée.';
+    const locked=livePlan.active||opening||drawBusy||liveLoading;
+    const team=liveRoster.get(liveEl('liveTeam').value);
+    liveEl('liveTeam').disabled=locked||!liveReady;liveEl('liveChest').disabled=locked;
+    liveEl('liveReload').disabled=locked;
+    liveEl('liveAdd').disabled=locked||!liveReady||!team||!team.members.length||liveQueue.some(x=>x.key===team?.key&&x.type===liveEl('liveChest').value);
+    liveEl('liveStart').disabled=locked||!liveReady||!liveQueue.length||liveQueue.some(x=>!x.members.length);
+    liveEl('liveResume').hidden=!livePlan.active;
+  }
+  function addLiveEntry(){
+    if(livePlan.active||!liveReady)return;
+    const team=liveRoster.get(liveEl('liveTeam').value),type=liveEl('liveChest').value;
+    if(!team||!team.members.length||!CHESTS[type]||liveQueue.some(x=>x.key===team.key&&x.type===type))return;
+    liveQueue.push({...team,members:[...team.members],type});renderLiveQueue();
+  }
   const batchMembers = document.getElementById("batchMembers");
   const openBatchBtn = document.getElementById("openBatch");
   const batchStatus = document.getElementById("batchStatus");
@@ -1219,7 +1390,7 @@ body.themis-stream-on{overflow:hidden}
     });
   }
   function updateOpenControls() {
-    const busy = opening || drawBusy;
+    const busy = opening || drawBusy || livePlan.active;
     const count = memberNames().length;
     openChestBtn.disabled = busy;
     choiceButtons.forEach(btn=>btn.disabled=busy);
@@ -1227,6 +1398,7 @@ body.themis-stream-on{overflow:hidden}
     document.getElementById('streamStart').disabled=openBatchBtn.disabled;
     document.getElementById('streamReplay').disabled=busy||!batchResults.length;
     batchStatus.textContent = selectedChest==='equipe' ? "Le Coffre d'Équipe reste un tirage commun unique à partager." : count+' membre'+(count!==1?'s':'')+' • '+count+' coffre'+(count!==1?'s':'');
+    renderLiveQueue();
   }
   batchMembers.addEventListener('input',updateOpenControls);
 
@@ -1537,7 +1709,7 @@ body.themis-stream-on{overflow:hidden}
   }
 
   async function openChest() {
-    if(opening||drawBusy)return;
+    if(opening||drawBusy||livePlan.active)return;
     setChest(selectedChest);
     opening=true;
     batchResults=[];batchPanel.hidden=true;
@@ -1583,10 +1755,10 @@ body.themis-stream-on{overflow:hidden}
     copyResultBtn.disabled = false;
   }
 
-  function buildMemberResult(name,stable){
-    const chest=CHESTS[selectedChest];
-    const result={chestKey:selectedChest,chestName:chest.name,icon:chest.icon,player:name,stable};
-    const keys=selectedChest==='bienvenue'?['welcome']:['resources','special','chance'];
+  function buildMemberResult(name,stable,type=selectedChest){
+    const chest=CHESTS[type];
+    const result={chestKey:type,chestName:chest.name,icon:chest.icon,player:name,stable};
+    const keys=type==='bienvenue'?['welcome']:type==='equipe'?['team']:['resources','special','chance'];
     for(const key of keys)result[key]=weightedPick(chest[key]).reward;
     return result;
   }
@@ -1602,16 +1774,16 @@ body.themis-stream-on{overflow:hidden}
     if(!batchResults.length)return;
     const first=batchResults[0];
     document.getElementById('batchTitle').textContent=first.chestName+' : '+(first.stable||"Écurie");
-    const pending=drawTasks.filter(t=>t.source&&t.token===drawToken&&!t.result).length;
+    const pending=drawTasks.filter(t=>t.source&&batchResults.includes(t.source.owner)&&t.token===drawToken&&!t.result).length;
     document.getElementById('batchSummary').textContent=batchResults.length+' coffres ouverts'+(pending?' • '+pending+' tirage(s) aléatoire(s) en attente':' • Tous les tirages sont terminés');
     const rows=document.getElementById('batchRows');rows.replaceChildren();
     for(const result of batchResults){
-      const row=document.createElement('div');row.className='themis-batch-row'+(result.chestKey==='bienvenue'?' is-single':'');
+      const row=document.createElement('div');row.className='themis-batch-row'+(['bienvenue','equipe'].includes(result.chestKey)?' is-single':'');
       const person=document.createElement('div');
-      const name=document.createElement('b');name.textContent=result.player;
+      const name=document.createElement('b');name.textContent=result.player||result.stable;
       const button=document.createElement('button');button.type='button';button.textContent='Copier';button.addEventListener('click',()=>copyMember(result,button));
       person.append(name,button);row.append(person);
-      const fields=result.chestKey==='bienvenue'?[['Récompense',result.welcome]]:[['Ressources',result.resources],['Récompense spéciale',result.special],['Chance',result.chance]];
+      const fields=result.chestKey==='bienvenue'?[['Récompense',result.welcome]]:result.chestKey==='equipe'?[['Butin à partager',result.team]]:[['Ressources',result.resources],['Récompense spéciale',result.special],['Chance',result.chance]];
       for(const [label,value] of fields){
         const cell=document.createElement('div');const title=document.createElement('small');title.textContent=label;
         const text=document.createElement('span');text.textContent=value;cell.append(title,text);row.append(cell);
@@ -1621,15 +1793,15 @@ body.themis-stream-on{overflow:hidden}
     batchPanel.hidden=false;
   }
 
-  function openBatch(){
-    if(opening||drawBusy||selectedChest==='equipe')return;
+  function openBatch(preserveDraws=false){
+    if(opening||drawBusy||livePlan.active||selectedChest==='equipe')return;
     const names=memberNames();if(!names.length)return;
     opening=true;updateOpenControls();
     try{
       const stable=document.getElementById('stableName').value.trim();
       batchResults=names.map(name=>buildMemberResult(name,stable));
       lastResult=batchResults[0];
-      drawToken++;drawTasks=[];drawSelected=-1;
+      if(preserveDraws!==true){drawToken++;drawTasks=[];drawSelected=-1;}
       batchResults.forEach(result=>drawFromChest(result,true));
       history.unshift(...batchResults);
       document.querySelector(".themis-result-grid").hidden=true;
@@ -1713,8 +1885,62 @@ body.themis-stream-on{overflow:hidden}
   const streamEl=id=>document.getElementById(id);
   const streamScreen=streamEl('streamScreen'),streamNext=streamEl('streamNext');
   let streamIndex=0,streamPhase='idle',streamToken=0,streamAutoTimer=null,streamPreviousFocus=null;
-  const streamDefinitions={resources:['Ressources','🎒'],special:['Récompense spéciale','💎'],chance:['Chance','✨'],welcome:['Récompense','🎁']};
-  function streamKeys(r){return r.chestKey==='bienvenue'?['welcome']:['resources','special','chance']}
+  const streamGroups=[];
+  let streamShowAll=false;
+  function registerStreamBatch(){
+    if(batchResults.length&&!streamGroups.includes(batchResults))streamGroups.push(batchResults);
+    streamEl('streamCopySessionStaff').hidden=!streamGroups.length;
+  }
+  function sessionResults(){return streamGroups.flat();}
+  function startLivePlan(){
+    if(livePlan.active||!liveReady||!liveQueue.length||opening||drawBusy||liveQueue.some(e=>!e.members.length))return;
+    const entries=liveQueue.splice(0);
+    livePlan.groups=entries.map(e=>(e.type==='equipe'?['']:e.members).map(name=>({...buildMemberResult(name,e.name,e.type),teamColor:e.color})));
+    livePlan.index=0;livePlan.active=true;
+    streamGroups.splice(0,streamGroups.length,...livePlan.groups);
+    batchResults=livePlan.groups[0];lastResult=batchResults[0];
+    const all=livePlan.groups.flat();
+    history.unshift(...all);
+    // Garder les tâches existantes, notamment les tirages Pokémon en attente.
+    all.forEach(r=>drawFromChest(r,true));
+    resolvePending();
+    copyResultBtn.disabled=false;
+    setLiveCurrentGroup(0);
+    streamEl('streamAuto').checked=true;
+    launchStream();
+  }
+  function setLiveCurrentGroup(index){
+    livePlan.index=index;batchResults=livePlan.groups[index];lastResult=batchResults[0];
+    setChest(lastResult.chestKey);
+    document.getElementById('stableName').value=lastResult.stable;
+    batchMembers.value=batchResults.map(r=>r.player).filter(Boolean).join('\n');
+    document.querySelector('.themis-result-grid').hidden=true;
+    openState.textContent=batchResults.length+' coffres ouverts';
+    document.querySelector('.themis-current-sub').textContent='Tirage groupé';
+    renderBatch();renderForumResult(lastResult);renderLiveQueue();
+  }
+  function hasNextLiveGroup(){return livePlan.active&&livePlan.index+1<livePlan.groups.length;}
+  function advanceLiveGroup(){
+    if(!hasNextLiveGroup())return;
+    setLiveCurrentGroup(livePlan.index+1);++streamToken;
+    streamShow(0);streamReveal();
+  }
+  async function copyStreamResults(results,button){
+    if(!results.length)return;
+    const html=minifyForumHtml(results.map(buildForumResultHtml).join(''));
+    const original=button.textContent;
+    let copied=false;
+    try{await navigator.clipboard.writeText(html);copied=true;}catch(e){
+      const temp=document.createElement('textarea');
+      temp.value=html;temp.setAttribute('readonly','');temp.style.position='fixed';temp.style.left='-9999px';
+      const target=streamScreen.hidden?document.body:streamScreen;target.append(temp);
+      try{temp.select();copied=document.execCommand('copy');}catch(e){}finally{temp.remove();}
+      if(!copied)prompt('Copie le code des récompenses :',html);
+    }
+    if(copied){button.textContent='Code copié !';setTimeout(()=>button.textContent=original,1400);}
+  }
+  const streamDefinitions={resources:['Ressources','🎒'],special:['Récompense spéciale','💎'],chance:['Chance','✨'],welcome:['Récompense','🎁'],team:['Butin à partager','🤝']};
+  function streamKeys(r){return r.chestKey==='bienvenue'?['welcome']:r.chestKey==='equipe'?['team']:['resources','special','chance']}
   function streamWait(ms){return new Promise(resolve=>setTimeout(resolve,ms))}
   function streamDelay(ms){return ms*(Number(streamEl('streamSpeed').value)||1)}
   function streamActive(token){return !streamScreen.hidden&&token===streamToken}
@@ -1725,10 +1951,14 @@ body.themis-stream-on{overflow:hidden}
     const chest=CHESTS[result.chestKey];
     streamScreen.style.setProperty('--stream-accent',chest.color);
     streamEl('streamStable').textContent=(result.stable?result.stable+' • ':'')+result.chestName;
-    streamEl('streamName').textContent=result.player;
-    streamEl('streamCount').textContent='Coffre '+(index+1)+' sur '+batchResults.length;
+    streamEl('streamName').textContent=result.player||result.stable;
+    streamEl('streamStable').classList.toggle('has-team-color',!!result.teamColor);
+    if(result.teamColor)streamScreen.style.setProperty('--stream-team',result.teamColor);
+    streamEl('streamCount').textContent=(livePlan.active?'Écurie '+(livePlan.index+1)+' sur '+livePlan.groups.length+' • ':'')+'Coffre '+(index+1)+' sur '+batchResults.length;
     streamEl('streamProgress').style.width=(index/batchResults.length*100)+'%';
     streamEl('streamCards').hidden=false;streamEl('streamSummary').hidden=true;
+    streamEl('streamSetup').hidden=true;streamEl('streamSummaryActions').hidden=true;
+    streamNext.hidden=false;
     const cards=streamEl('streamCards');cards.replaceChildren();cards.classList.toggle('is-single',streamKeys(result).length===1);
     streamKeys(result).forEach(key=>{
       const card=document.createElement('article');card.className='themis-stream-card is-waiting';card.dataset.rewardKey=key;
@@ -1763,7 +1993,7 @@ body.themis-stream-on{overflow:hidden}
     streamPhase='revealed';streamNext.disabled=false;
     streamEl('streamProgress').style.width=((streamIndex+1)/batchResults.length*100)+'%';
     streamNext.textContent=streamIndex+1===batchResults.length?'Voir le récapitulatif':'Membre suivant';
-    streamEl('streamHint').textContent='Récompenses de '+result.player+' révélées';
+    streamEl('streamHint').textContent='Récompenses de '+(result.player||result.stable)+' révélées';
     if(streamEl('streamAuto').checked)scheduleStreamNext(2400);
   }
   function scheduleStreamNext(ms){
@@ -1780,30 +2010,79 @@ body.themis-stream-on{overflow:hidden}
   }
   function renderStreamSummary(){
     const el=streamEl('streamSummary');el.replaceChildren();
-    for(const r of batchResults){
-      const row=document.createElement('div');row.className='themis-stream-summary-row';
-      const name=document.createElement('strong');name.textContent=r.player;
-      const rewards=document.createElement('span');rewards.textContent=streamKeys(r).map(k=>r[k]).join(' • ');
-      row.append(name,rewards);el.append(row);
+    for(const group of (streamShowAll?streamGroups:[batchResults])){
+      if(streamShowAll){
+        const heading=document.createElement('h2');heading.className='themis-stream-summary-group';
+        heading.textContent=(group[0].stable||'Écurie')+' : '+group[0].chestName;el.append(heading);
+      }
+      for(const r of group){
+        const row=document.createElement('div');row.className='themis-stream-summary-row';
+        const name=document.createElement('strong');name.textContent=r.player||r.stable;
+        const rewards=document.createElement('span');rewards.textContent=streamKeys(r).map(k=>r[k]).join(' • ');
+        row.append(name,rewards);el.append(row);
+      }
     }
   }
   function streamFinish(){
-    stopStreamTimer();streamPhase='summary';streamEl('streamName').textContent='Tous les coffres sont ouverts !';
-    streamEl('streamCount').textContent=batchResults.length+' membres récompensés';
+    stopStreamTimer();streamPhase='summary';
+    const current=batchResults[0],planned=livePlan.active,more=hasNextLiveGroup();
+    const finalPlan=planned&&!more;
+    if(finalPlan){livePlan.active=false;updateOpenControls();}
+    streamEl('streamName').textContent=finalPlan?'Tous les coffres du live sont ouverts !':'Tous les coffres sont ouverts !';
+    streamEl('streamStable').textContent=finalPlan?'Défi des écuries':(current.stable?current.stable+' • ':'')+current.chestName;
+    streamEl('streamStable').classList.toggle('has-team-color',!finalPlan&&!!current.teamColor);
+    streamEl('streamCount').textContent=finalPlan?streamGroups.length+' tirage(s) groupé(s) • '+sessionResults().length+' coffres ouverts':batchResults.length+' coffre(s) ouvert(s)';
     streamEl('streamCards').replaceChildren();streamEl('streamCards').hidden=true;
     streamEl('streamProgress').style.width='100%';
+    streamEl('streamSetup').hidden=true;streamEl('streamSummaryActions').hidden=false;
+    streamShowAll=finalPlan;streamEl('streamSummaryToggle').textContent=finalPlan?'Afficher cette écurie':'Afficher toutes les écuries';
+    // Ne pas afficher les récompenses des autres groupes avant leur passage à l'écran.
+    streamEl('streamCopySession').hidden=more;streamEl('streamSummaryToggle').hidden=more;
     renderStreamSummary();streamEl('streamSummary').hidden=false;
-    streamNext.disabled=false;streamNext.textContent='Retour au staff';streamEl('streamHint').textContent='Le code de toutes les récompenses est prêt dans le panneau staff.';
+    streamNext.hidden=false;streamNext.disabled=false;streamNext.textContent=finalPlan?'Retour au staff':'Écurie suivante';
+    streamEl('streamHint').textContent=more?'Prochaine écurie : '+livePlan.groups[livePlan.index+1][0].stable:streamGroups.length+' tirage(s) groupé(s) dans le live : '+sessionResults().length+' coffres ouverts au total.';
+    if(more&&streamEl('streamAuto').checked)scheduleStreamNext(2400);
+  }
+  function streamSetupNext(){
+    stopStreamTimer();streamPhase='setup';
+    streamEl('streamName').textContent='Nouvelle écurie';
+    streamEl('streamStable').textContent='Défi des écuries';
+    streamEl('streamCount').textContent=sessionResults().length+' coffres déjà ouverts pendant le live';
+    streamEl('streamProgress').style.width='0%';
+    streamEl('streamSummary').hidden=true;streamEl('streamSummaryActions').hidden=true;
+    streamEl('streamSetup').hidden=false;streamEl('streamCards').hidden=true;
+    streamEl('streamStableInput').value='';streamEl('streamMembersInput').value='';
+    streamEl('streamChestInput').value=batchResults[0]?.chestKey||'or';
+    streamEl('streamSetupError').textContent='';
+    streamNext.hidden=true;streamNext.disabled=true;
+    streamEl('streamHint').textContent='Prépare les coffres de la prochaine écurie.';
+    streamEl('streamStableInput').focus();
+  }
+  function streamStartNext(){
+    if(streamPhase!=='setup'||opening||drawBusy)return;
+    const stable=streamEl('streamStableInput').value.trim(),members=streamEl('streamMembersInput').value.trim(),type=streamEl('streamChestInput').value;
+    if(!stable||!members||!CHESTS[type]||type==='equipe'){streamEl('streamSetupError').textContent="Renseigne l'écurie, le coffre et au moins un membre.";return;}
+    document.getElementById('stableName').value=stable;batchMembers.value=members;
+    setChest(type);
+    const previous=batchResults;
+    openBatch(true);
+    if(batchResults===previous){streamEl('streamSetupError').textContent="Impossible de générer les coffres. Vérifie la liste des membres.";return;}
+    registerStreamBatch();++streamToken;
+    streamShow(0);streamNext.focus();
   }
   function advanceStream(){
     if(streamScreen.hidden)return;stopStreamTimer();
     if(streamPhase==='ready')streamReveal();
     else if(streamPhase==='revealed'){if(streamIndex+1<batchResults.length){streamShow(streamIndex+1);streamReveal()}else streamFinish()}
-    else if(streamPhase==='summary')closeStream();
+    else if(streamPhase==='summary'){
+      if(hasNextLiveGroup())advanceLiveGroup();
+      else if(streamNext.textContent==='Retour au staff')closeStream();
+      else streamSetupNext();
+    }
   }
   function launchStream(){
     if(!batchResults.length||opening||drawBusy)return;
-    stopStreamTimer();++streamToken;streamPreviousFocus=document.activeElement;
+    registerStreamBatch();stopStreamTimer();++streamToken;streamPreviousFocus=document.activeElement;
     streamScreen.hidden=false;document.body.classList.add('themis-stream-on');
     document.querySelector('main').inert=true;
     streamShow(0);streamNext.focus();
@@ -1815,10 +2094,24 @@ body.themis-stream-on{overflow:hidden}
     if(streamPreviousFocus?.isConnected)streamPreviousFocus.focus();
   }
   streamEl('streamStart').addEventListener('click',()=>{
-    if(opening||drawBusy||selectedChest==='equipe'||!memberNames().length)return;
+    if(opening||drawBusy||livePlan.active||selectedChest==='equipe'||!memberNames().length)return;
     openBatch();launchStream();
   });
   streamEl('streamReplay').addEventListener('click',launchStream);
+  liveEl('liveReload').addEventListener('click',liveLoadRoster);
+  liveEl('liveTeam').addEventListener('change',()=>{renderLivePreview();renderLiveQueue();});
+  liveEl('liveChest').addEventListener('change',renderLiveQueue);
+  liveEl('liveAdd').addEventListener('click',addLiveEntry);
+  liveEl('liveStart').addEventListener('click',startLivePlan);
+  liveEl('liveResume').addEventListener('click',()=>{if(livePlan.active)launchStream();});
+  streamEl('streamSetup').addEventListener('submit',event=>{event.preventDefault();streamStartNext();});
+  streamEl('streamSetupCancel').addEventListener('click',streamFinish);
+  streamEl('streamCopyGroup').addEventListener('click',()=>copyStreamResults(batchResults,streamEl('streamCopyGroup')));
+  streamEl('streamCopySession').addEventListener('click',()=>copyStreamResults(sessionResults(),streamEl('streamCopySession')));
+  streamEl('streamCopySessionStaff').addEventListener('click',()=>copyStreamResults(sessionResults(),streamEl('streamCopySessionStaff')));
+  streamEl('streamSummaryToggle').addEventListener('click',()=>{
+    streamShowAll=!streamShowAll;streamEl('streamSummaryToggle').textContent=streamShowAll?'Afficher cette écurie':'Afficher toutes les écuries';renderStreamSummary();
+  });
   streamNext.addEventListener('click',advanceStream);
   streamEl('streamClose').addEventListener('click',closeStream);
   streamEl('streamFull').addEventListener('click',async()=>{
@@ -1830,15 +2123,16 @@ body.themis-stream-on{overflow:hidden}
   document.addEventListener('fullscreenchange',()=>streamEl('streamFull').textContent=document.fullscreenElement===streamScreen?'Réduire':'Plein écran');
   streamEl('streamAuto').addEventListener('change',()=>{
     stopStreamTimer();
-    if(streamEl('streamAuto').checked&&(streamPhase==='ready'||streamPhase==='revealed'))scheduleStreamNext(streamPhase==='ready'?650:2400);
+    if(streamEl('streamAuto').checked&&(streamPhase==='ready'||streamPhase==='revealed'||(streamPhase==='summary'&&hasNextLiveGroup())))scheduleStreamNext(streamPhase==='ready'?650:2400);
   });
   document.addEventListener('keydown',event=>{
     if(streamScreen.hidden)return;
     if(event.key==='Escape'&&!document.fullscreenElement){event.preventDefault();closeStream()}
-    else if((event.key==='ArrowRight'||event.code==='Space')&&!['BUTTON','INPUT','SELECT'].includes(document.activeElement?.tagName)&&!streamNext.disabled){event.preventDefault();advanceStream()}
+    else if((event.key==='ArrowRight'||event.code==='Space')&&!['BUTTON','INPUT','SELECT','TEXTAREA'].includes(document.activeElement?.tagName)&&!streamNext.disabled){event.preventDefault();advanceStream()}
   });
 
   setChest("or");
+  liveLoadRoster();
 })();
 </script>
 
