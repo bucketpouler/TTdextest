@@ -2115,7 +2115,7 @@ body.themis-stream-on{overflow:hidden}
   streamNext.addEventListener('click',advanceStream);
   streamEl('streamClose').addEventListener('click',closeStream);
   streamEl('streamFull').addEventListener('click',async()=>{
-    try{
+    try{a
       if(document.fullscreenElement===streamScreen)await document.exitFullscreen();
       else if(streamScreen.requestFullscreen)await streamScreen.requestFullscreen();
     }catch{streamEl('streamHint').textContent='Le navigateur ne permet pas le plein écran ici ; le mode stream reste disponible.'}
